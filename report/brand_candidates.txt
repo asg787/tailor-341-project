@@ -1,0 +1,196 @@
+reviews | brand | products | price% | avg rating | 1-2 star % | size% | women% | 2014..2018 | top subcategories
+ 44,451 | U.S. Polo Assn.              | prod 2,079 | price  11% | avg 4.05 | low 14.7% | size  98% | W  20% | 8k/13k/12k/6k/2k | Shirts 39%, Jackets & Coats 12%, Sweaters 8%
+ 38,711 | Hanes                        | prod   502 | price  22% | avg 4.09 | low 14.0% | size  80% | W  33% | 5k/9k/11k/8k/3k | Underwear 38%, Lingerie, Sleep & Lounge 28%, Sleep & Lounge 12%
+ 37,809 | Allegra K                    | prod   556 | price  12% | avg 4.01 | low 14.6% | size  81% | W  99% | 8k/8k/11k/6k/2k | Tops, Tees & Blouses 59%, Dresses 14%, Sweaters 9%
+ 26,763 | Columbia                     | prod   787 | price   8% | avg 4.42 | low  7.5% | size  88% | W  38% | 4k/6k/7k/5k/2k | Active 50%, Shirts 18%, Coats, Jackets & Vests 6%
+ 23,423 | Under Armour                 | prod 2,053 | price  10% | avg 4.31 | low 10.9% | size  89% | W  27% | 2k/5k/6k/5k/2k | Active 72%, Lingerie, Sleep & Lounge 11%, Underwear 5%
+ 21,912 | COCOSHIP                     | prod   106 | price  17% | avg 4.06 | low 11.9% | size  98% | W 100% | 0k/6k/7k/4k/3k | Swimsuits & Cover Ups 99%, Coats, Jackets & Vests 0%, Lingerie, Sleep & Lounge 0%
+ 21,234 | TWINTH                       | prod   215 | price  10% | avg 3.89 | low 17.2% | size  96% | W 100% | 0k/5k/10k/4k/0k | Tops, Tees & Blouses 62%, Skirts 19%, Dresses 8%
+ 19,967 | Lock and Love                | prod    84 | price  14% | avg 4.08 | low 13.3% | size  98% | W 100% | 0k/2k/7k/6k/2k | Tops, Tees & Blouses 60%, Sweaters 12%, Coats, Jackets & Vests 10%
+ 19,754 | Zeagoo                       | prod   931 | price   9% | avg 3.56 | low 26.4% | size  80% | W  94% | 3k/4k/7k/3k/1k | Dresses 34%, Tops, Tees & Blouses 24%, Coats, Jackets & Vests 10%
+ 18,688 | Port Authority               | prod 1,762 | price  22% | avg 4.14 | low 11.8% | size  72% | W  59% | 3k/5k/4k/3k/1k | Tops, Tees & Blouses 36%, Shirts 23%, Jackets & Coats 13%
+ 18,475 | Jerzees                      | prod   859 | price  15% | avg 4.15 | low 11.8% | size  67% | W  13% | 2k/3k/4k/5k/2k | Active 59%, Shirts 23%, Tops, Tees & Blouses 12%
+ 18,398 | Warner's                     | prod    98 | price  10% | avg 4.34 | low  9.8% | size  98% | W 100% | 1k/3k/5k/6k/2k | Lingerie, Sleep & Lounge 100%
+ 18,171 | OCHENTA                      | prod   185 | price   5% | avg 3.82 | low 19.1% | size  98% | W  78% | 0k/5k/6k/4k/1k | Tops, Tees & Blouses 75%, Pants 8%, Shorts 7%
+ 17,728 | H2H                          | prod   567 | price   0% | avg 3.75 | low 21.4% | size  95% | W   0% | 2k/4k/4k/3k/1k | Shirts 34%, Sweaters 34%, Suits & Sport Coats 11%
+ 17,468 | David Archy                  | prod   156 | price  25% | avg 4.29 | low 10.1% | size  97% | W   1% | 0k/2k/5k/4k/3k | Underwear 92%, Sleep & Lounge 3%, Socks 1%
+ 17,379 | Hollywood Star Fashion       | prod   613 | price  24% | avg 3.90 | low 17.5% | size  95% | W  99% | 3k/5k/4k/2k/1k | Tops, Tees & Blouses 45%, Sweaters 11%, Leggings 8%
+ 17,268 | ToBeInStyle                  | prod   811 | price  31% | avg 3.75 | low 21.8% | size  77% | W  97% | 1k/2k/5k/5k/2k | Tops, Tees & Blouses 20%, Lingerie, Sleep & Lounge 18%, Socks & Hosiery 16%
+ 16,456 | Rekucci                      | prod   171 | price  18% | avg 4.32 | low  9.4% | size  94% | W 100% | 0k/2k/5k/5k/3k | Pants 61%, Skirts 14%, Shorts 8%
+ 16,452 | MUXXN                        | prod    82 | price   1% | avg 4.33 | low  8.5% | size  97% | W 100% | 0k/3k/4k/5k/2k | Dresses 98%, Sweaters 1%, Coats, Jackets & Vests 0%
+ 16,152 | YIANNA                       | prod    16 | price   0% | avg 3.84 | low 19.8% | size  98% | W 100% | 0k/0k/5k/6k/3k | Lingerie, Sleep & Lounge 99%, Leggings 0%
+ 15,803 | Duofold                      | prod   174 | price   9% | avg 4.42 | low  6.1% | size  98% | W  25% | 2k/4k/4k/2k/1k | Underwear 68%, Active 16%, Lingerie, Sleep & Lounge 13%
+ 15,031 | The North Face               | prod 4,429 | price   9% | avg 4.41 | low  9.4% | size  83% | W  64% | 1k/3k/5k/3k/1k | Coats, Jackets & Vests 50%, Jackets & Coats 27%, Active 13%
+ 14,948 | Flexees                      | prod   109 | price   8% | avg 4.01 | low 15.3% | size  98% | W 100% | 2k/3k/4k/3k/1k | Lingerie, Sleep & Lounge 95%, Tops, Tees & Blouses 2%, Leggings 2%
+ 14,922 | Forever                      | prod   485 | price  17% | avg 3.78 | low 20.9% | size  93% | W  99% | 1k/4k/4k/2k/1k | Dresses 36%, Sweaters 31%, Tops, Tees & Blouses 11%
+ 14,830 | eVogues Apparel              | prod   325 | price  19% | avg 3.84 | low 18.2% | size  98% | W 100% | 4k/5k/3k/1k/0k | Tops, Tees & Blouses 56%, Dresses 14%, Sweaters 10%
+ 14,807 | Urban CoCo                   | prod    58 | price  13% | avg 3.92 | low 17.5% | size  95% | W 100% | 0k/1k/5k/5k/2k | Tops, Tees & Blouses 33%, Dresses 31%, Skirts 16%
+ 14,765 | G2 Chic                      | prod 3,281 | price   1% | avg 3.60 | low 24.1% | size  96% | W  99% | 4k/5k/3k/1k/0k | Dresses 49%, Tops, Tees & Blouses 12%, Sweaters 9%
+ 14,095 | Anni Coco                    | prod    25 | price   0% | avg 4.27 | low 10.1% | size  98% | W 100% | 0k/0k/7k/4k/1k | Dresses 100%
+ 14,095 | Ekouaer                      | prod   166 | price  15% | avg 3.96 | low 16.9% | size  94% | W  96% | 0k/1k/6k/4k/2k | Lingerie, Sleep & Lounge 85%, Swimsuits & Cover Ups 11%, Underwear 2%
+ 13,961 | Match                        | prod   195 | price   0% | avg 3.89 | low 17.6% | size  96% | W   6% | 2k/4k/4k/2k/0k | Pants 47%, Shorts 26%, Jackets & Coats 15%
+ 13,768 | ACEFAST INC                  | prod 2,724 | price   2% | avg 2.95 | low 43.2% | size  41% | W  91% | 2k/8k/1k/0k/0k | Dresses 29%, Tops, Tees & Blouses 24%, Coats, Jackets & Vests 7%
+ 13,666 | Next Level                   | prod   766 | price  15% | avg 4.22 | low 10.8% | size  64% | W  40% | 2k/3k/3k/2k/1k | Shirts 44%, Tops, Tees & Blouses 34%, Fashion Hoodies & Sweatshirts 9%
+ 13,652 | Meaneor                      | prod   257 | price  41% | avg 3.89 | low 18.0% | size  97% | W 100% | 0k/1k/7k/3k/0k | Tops, Tees & Blouses 30%, Dresses 26%, Sweaters 15%
+ 13,573 | Avidlove                     | prod   146 | price  19% | avg 4.03 | low 15.8% | size  98% | W  84% | 0k/0k/6k/4k/2k | Lingerie, Sleep & Lounge 77%, Underwear 13%, Socks & Hosiery 3%
+ 13,432 | Simlu                        | prod   240 | price  29% | avg 3.93 | low 17.2% | size  97% | W 100% | 0k/1k/4k/3k/2k | Skirts 25%, Tops, Tees & Blouses 24%, Sweaters 16%
+ 13,304 | Joe's USA                    | prod   640 | price  11% | avg 4.25 | low 10.3% | size  92% | W  19% | 0k/2k/4k/3k/2k | Active 46%, Shirts 33%, Tops, Tees & Blouses 10%
+ 13,045 | CHOiES record your inspired  | prod   320 | price   3% | avg 3.66 | low 23.7% | size  90% | W 100% | 0k/1k/7k/2k/1k | Skirts 35%, Jumpsuits, Rompers & Overalls 20%, Dresses 15%
+ 12,768 | HyBrid & Company             | prod    49 | price   8% | avg 3.67 | low 23.2% | size  99% | W 100% | 0k/0k/3k/5k/3k | Jeans 31%, Suiting & Blazers 24%, Shorts 19%
+ 12,643 | Polo Ralph Lauren            | prod 1,652 | price  14% | avg 4.26 | low 12.2% | size  83% | W   2% | 1k/2k/3k/3k/1k | Shirts 43%, Underwear 23%, Active 10%
+ 12,327 | Camellias Corsets            | prod    24 | price   0% | avg 4.23 | low 11.0% | size  95% | W 100% | 0k/3k/4k/2k/0k | Lingerie, Sleep & Lounge 100%
+ 12,148 | Speedo                       | prod   248 | price  11% | avg 4.34 | low  8.2% | size  98% | W  24% | 2k/3k/3k/2k/0k | Swim 53%, Swimsuits & Cover Ups 22%, Active 21%
+ 12,148 | Mordenmiss                   | prod   517 | price  12% | avg 4.21 | low 11.6% | size  77% | W  99% | 0k/2k/4k/3k/1k | Dresses 41%, Tops, Tees & Blouses 15%, Coats, Jackets & Vests 12%
+ 12,137 | v28                          | prod   294 | price   4% | avg 4.20 | low 11.0% | size  92% | W  95% | 1k/2k/3k/2k/1k | Sweaters 48%, Skirts 14%, Dresses 11%
+ 12,046 | ACEVOG                       | prod   376 | price  33% | avg 3.86 | low 18.6% | size  95% | W 100% | 0k/1k/7k/2k/0k | Dresses 77%, Coats, Jackets & Vests 7%, Jumpsuits, Rompers & Overalls 4%
+ 11,894 | TexereSilk                   | prod   103 | price  23% | avg 4.46 | low  6.7% | size  98% | W  53% | 1k/2k/3k/2k/1k | Lingerie, Sleep & Lounge 51%, Underwear 35%, Sleep & Lounge 9%
+ 11,651 | 2LUV                         | prod 2,125 | price  10% | avg 3.88 | low 18.3% | size  96% | W 100% | 2k/3k/3k/1k/0k | Dresses 28%, Tops, Tees & Blouses 17%, Jeans 14%
+ 11,620 | ExOfficio                    | prod   548 | price   8% | avg 4.36 | low  9.6% | size  93% | W  38% | 2k/2k/3k/2k/0k | Underwear 51%, Lingerie, Sleep & Lounge 24%, Active 10%
+ 11,335 | adidas                       | prod   746 | price  14% | avg 4.36 | low  9.4% | size  92% | W  16% | 1k/2k/2k/2k/1k | Active 48%, Underwear 32%, Lingerie, Sleep & Lounge 6%
+ 11,322 | Bella                        | prod 1,403 | price  15% | avg 4.08 | low 13.5% | size  72% | W  72% | 2k/3k/2k/1k/0k | Tops, Tees & Blouses 55%, Active 22%, Shirts 14%
+ 11,266 | Wantdo                       | prod   150 | price  37% | avg 3.96 | low 16.4% | size  93% | W  65% | 0k/1k/3k/3k/2k | Jackets & Coats 33%, Swimsuits & Cover Ups 27%, Dresses 16%
+ 11,063 | Charmian                     | prod    70 | price   7% | avg 3.94 | low 16.2% | size  94% | W  99% | 0k/4k/3k/2k/0k | Lingerie, Sleep & Lounge 98%, Suits & Sport Coats 0%, Dresses 0%
+ 11,027 | BIADANI                      | prod   213 | price   1% | avg 4.07 | low 13.9% | size  95% | W 100% | 0k/0k/5k/3k/1k | Sweaters 74%, Tops, Tees & Blouses 13%, Skirts 5%
+ 10,923 | HDE                          | prod   120 | price  23% | avg 3.80 | low 19.5% | size  80% | W  99% | 0k/1k/3k/3k/1k | Socks & Hosiery 19%, Swimsuits & Cover Ups 18%, Active 15%
+ 10,873 | Angelina                     | prod   179 | price  26% | avg 4.08 | low 14.3% | size  80% | W  99% | 2k/3k/2k/1k/0k | Lingerie, Sleep & Lounge 46%, Socks & Hosiery 36%, Leggings 11%
+ 10,765 | Pink Queen                   | prod   324 | price   7% | avg 3.73 | low 22.2% | size  88% | W  99% | 0k/1k/3k/3k/2k | Swimsuits & Cover Ups 25%, Jumpsuits, Rompers & Overalls 21%, Dresses 18%
+ 10,642 | ZANZEA                       | prod   175 | price   8% | avg 3.84 | low 19.6% | size  93% | W 100% | 0k/0k/3k/5k/1k | Tops, Tees & Blouses 60%, Dresses 27%, Sweaters 3%
+ 10,389 | Darn Tough                   | prod   313 | price  15% | avg 4.69 | low  3.8% | size  94% | W  21% | 1k/2k/2k/2k/1k | Active 65%, Socks 32%, Socks & Hosiery 1%
+ 10,271 | PrettyGuide                  | prod   286 | price   4% | avg 4.17 | low 11.5% | size  92% | W 100% | 0k/2k/3k/2k/1k | Dresses 65%, Tops, Tees & Blouses 20%, Sweaters 8%
+  9,938 | VASSARETTE                   | prod    59 | price  11% | avg 4.22 | low 11.0% | size  98% | W 100% | 0k/1k/2k/3k/2k | Lingerie, Sleep & Lounge 100%
+  9,711 | Crazy Girls                  | prod   132 | price  35% | avg 3.62 | low 24.9% | size  95% | W 100% | 2k/3k/2k/1k/0k | Dresses 43%, Sweaters 36%, Tops, Tees & Blouses 7%
+  9,691 | Mamia                        | prod   139 | price  13% | avg 3.72 | low 22.5% | size  84% | W  99% | 0k/1k/2k/2k/1k | Lingerie, Sleep & Lounge 81%, Socks & Hosiery 15%, Imported 2%
+  9,305 | TheLees                      | prod   240 | price  15% | avg 3.62 | low 24.1% | size  96% | W   1% | 2k/3k/2k/0k/0k | Shirts 23%, Suits & Sport Coats 23%, Jackets & Coats 16%
+  9,220 | Perry Ellis                  | prod 1,436 | price   8% | avg 4.21 | low 10.8% | size  98% | W   0% | 1k/2k/2k/1k/0k | Pants 35%, Jackets & Coats 15%, Suits & Sport Coats 14%
+  8,794 | Alki'i                       | prod   315 | price  12% | avg 4.17 | low 11.3% | size  89% | W  85% | 2k/3k/1k/0k/0k | Skirts 18%, Dresses 14%, Lingerie, Sleep & Lounge 13%
+  8,751 | uxcell                       | prod   474 | price  11% | avg 3.73 | low 22.1% | size  88% | W  31% | 1k/1k/2k/1k/0k | Shirts 19%, Sweaters 14%, Pants 13%
+  8,460 | CYZ Collection               | prod    57 | price   8% | avg 4.18 | low 11.8% | size  98% | W  37% | 0k/0k/2k/3k/2k | Sleep & Lounge 46%, Lingerie, Sleep & Lounge 37%, Underwear 14%
+  8,042 | Active Products              | prod   396 | price  30% | avg 3.93 | low 16.4% | size  81% | W 100% | 0k/1k/1k/2k/1k | Lingerie, Sleep & Lounge 47%, Active 36%, Tops, Tees & Blouses 10%
+  7,883 | Panache                      | prod   231 | price  13% | avg 4.02 | low 15.3% | size  96% | W  99% | 1k/2k/2k/1k/0k | Lingerie, Sleep & Lounge 82%, Swimsuits & Cover Ups 15%, Tops, Tees & Blouses 1%
+  7,828 | CowCow                       | prod   657 | price  35% | avg 4.30 | low  8.9% | size  97% | W  98% | 0k/0k/3k/3k/1k | Dresses 85%, Leggings 8%, Skirts 1%
+  7,797 | JJ Perfection                | prod    52 | price  21% | avg 3.78 | low 20.2% | size  99% | W  96% | 0k/0k/2k/3k/2k | Tops, Tees & Blouses 50%, Sweaters 21%, Suiting & Blazers 11%
+  7,783 | Frumos                       | prod    93 | price   0% | avg 4.16 | low 11.7% | size  99% | W 100% | 0k/0k/3k/3k/0k | Tops, Tees & Blouses 78%, Skirts 12%, Pants 7%
+  7,697 | Alex Stevens                 | prod   204 | price   8% | avg 4.47 | low  5.8% | size  98% | W   0% | 2k/2k/1k/0k/0k | Sweaters 89%, Active 8%, Fashion Hoodies & Sweatshirts 1%
+  7,686 | Tri-Mountain                 | prod   719 | price   5% | avg 4.15 | low 11.8% | size  69% | W  19% | 1k/1k/1k/1k/0k | Shirts 33%, Jackets & Coats 29%, Active 14%
+  7,672 | Awesome21                    | prod   299 | price  16% | avg 3.92 | low 17.0% | size  96% | W 100% | 0k/1k/3k/2k/0k | Dresses 32%, Tops, Tees & Blouses 20%, Coats, Jackets & Vests 12%
+  7,645 | Nike                         | prod 1,464 | price  12% | avg 4.28 | low 11.9% | size  73% | W  37% | 0k/1k/2k/1k/0k | Active 76%, Lingerie, Sleep & Lounge 10%, Shirts 8%
+  7,619 | Lindy Bop                    | prod   449 | price   0% | avg 4.05 | low 13.8% | size  97% | W  99% | 2k/2k/1k/0k/0k | Dresses 94%, Skirts 1%, Tops, Tees & Blouses 1%
+  7,600 | Spalding                     | prod   193 | price   6% | avg 4.32 | low  8.6% | size  98% | W  94% | 1k/2k/2k/0k/0k | Active 96%, Lingerie, Sleep & Lounge 2%, Shirts 0%
+  7,573 | Fifth Parallel Threads       | prod   153 | price   2% | avg 3.88 | low 17.7% | size  84% | W 100% | 0k/1k/2k/2k/1k | Tops, Tees & Blouses 52%, Lingerie, Sleep & Lounge 27%, Coats, Jackets & Vests 6%
+  7,527 | Allegrace                    | prod    88 | price   7% | avg 3.97 | low 17.1% | size  98% | W 100% | 0k/1k/3k/1k/0k | Dresses 86%, Tops, Tees & Blouses 8%, Sizes:S(US4-6),M(US8-10),L(US12-14),IF YOU ARE NOT SURE ABOUT YOUR SIZE, CHOOSE ONE SIZE UP PLEASE 1%
+  7,442 | FACE N FACE                  | prod    81 | price  23% | avg 3.61 | low 24.5% | size  95% | W  98% | 0k/0k/2k/3k/1k | Skirts 36%, Tops, Tees & Blouses 24%, Dresses 16%
+  7,317 | J.TOMSON                     | prod   110 | price  32% | avg 3.58 | low 23.8% | size  97% | W  99% | 0k/2k/3k/0k/0k | Tops, Tees & Blouses 31%, Dresses 20%, Fashion Hoodies & Sweatshirts 15%
+  7,208 | Ann Chery                    | prod    40 | price  12% | avg 3.90 | low 18.1% | size  90% | W  99% | 0k/2k/2k/0k/0k | Lingerie, Sleep & Lounge 99%, Underwear 0%
+  7,188 | Clothes Effect               | prod   998 | price   0% | avg 3.62 | low 24.7% | size  86% | W  99% | 1k/2k/1k/0k/0k | Tops, Tees & Blouses 37%, Active 24%, Leggings 8%
+  7,155 | SmartWool                    | prod 1,019 | price  10% | avg 4.51 | low  7.8% | size  93% | W  64% | 0k/0k/2k/2k/1k | Active 68%, Socks 12%, Socks & Hosiery 11%
+  6,907 | National                     | prod   357 | price  22% | avg 4.29 | low  9.0% | size  86% | W  99% | 0k/1k/2k/2k/0k | Lingerie, Sleep & Lounge 69%, Sweaters 7%, Dresses 5%
+  6,904 | Angerella                    | prod   121 | price   2% | avg 4.03 | low 12.6% | size  91% | W  99% | 0k/0k/3k/2k/1k | Swimsuits & Cover Ups 93%, Dresses 5%, Swim 0%
+  6,890 | Ninimour                     | prod   566 | price   0% | avg 3.43 | low 29.2% | size  30% | W  96% | 2k/2k/1k/0k/0k | Swimsuits & Cover Ups 41%, Dresses 28%, Fashion Hoodies & Sweatshirts 8%
+  6,865 | Viwenni                      | prod   143 | price   2% | avg 3.77 | low 21.0% | size  97% | W 100% | 0k/2k/2k/1k/0k | Dresses 93%, Skirts 4%, Swimsuits & Cover Ups 1%
+  6,795 | Moxeay                       | prod   138 | price  34% | avg 3.81 | low 19.8% | size  90% | W  99% | 0k/0k/3k/1k/0k | Jumpsuits, Rompers & Overalls 62%, Dresses 13%, Lingerie, Sleep & Lounge 7%
+  6,783 | PERSUN                       | prod   145 | price  17% | avg 3.88 | low 18.5% | size  85% | W  99% | 0k/0k/3k/2k/0k | Dresses 27%, Skirts 24%, Jumpsuits, Rompers & Overalls 13%
+  6,719 | VfEmage                      | prod   331 | price   0% | avg 4.22 | low 11.8% | size  95% | W 100% | 0k/0k/3k/1k/1k | Dresses 97%, Suiting & Blazers 1%, Skirts 0%
+  6,716 | LE3NO                        | prod   162 | price  15% | avg 3.74 | low 20.9% | size  96% | W  93% | 1k/2k/1k/1k/0k | Coats, Jackets & Vests 22%, Tops, Tees & Blouses 20%, Sweaters 16%
+  6,700 | Shadowline                   | prod   152 | price  11% | avg 4.51 | low  6.0% | size  87% | W 100% | 1k/1k/1k/1k/0k | Lingerie, Sleep & Lounge 99%, Imported 0%
+  6,687 | Legendary Whitetails         | prod   118 | price  11% | avg 4.39 | low  8.4% | size  98% | W  23% | 0k/0k/2k/2k/1k | Shirts 44%, Jackets & Coats 20%, Coats, Jackets & Vests 14%
+  6,679 | Cuddl Duds                   | prod   223 | price   5% | avg 4.45 | low  7.1% | size  97% | W 100% | 1k/1k/2k/1k/0k | Lingerie, Sleep & Lounge 81%, Active 7%, Tops, Tees & Blouses 3%
+  6,654 | Vijiv                        | prod    55 | price   1% | avg 4.34 | low  8.4% | size  99% | W 100% | 0k/0k/2k/2k/0k | Dresses 99%, Sweaters 0%, Coats, Jackets & Vests 0%
+  6,648 | L'eggs                       | prod   169 | price  32% | avg 4.17 | low 13.8% | size  75% | W  98% | 0k/1k/1k/1k/0k | Socks & Hosiery 81%, (none) 5%, Lingerie, Sleep & Lounge 5%
+  6,608 | 1 World Sarongs              | prod   191 | price  59% | avg 4.58 | low  4.5% | size   7% | W  96% | 1k/1k/2k/1k/0k | Swimsuits & Cover Ups 63%, AMAZING MATERIAL - Made of top quality lightweight rayon fabric that is perfect for any destination. Super soft, silky and smooth, you'll enjoy its breathability and it gets nicer with every wash 27%, Dresses 5%
+  6,555 | prAna                        | prod   681 | price   6% | avg 4.33 | low  9.6% | size  95% | W  65% | 0k/1k/1k/1k/0k | Pants 29%, (none) 17%, Jeans 11%
+  6,549 | Olga                         | prod    68 | price   2% | avg 4.30 | low 11.0% | size  98% | W 100% | 0k/1k/1k/1k/0k | Lingerie, Sleep & Lounge 100%
+  6,533 | CUPSHE                       | prod   129 | price  17% | avg 3.97 | low 14.3% | size  92% | W 100% | 0k/0k/1k/3k/1k | Swimsuits & Cover Ups 97%, Jumpsuits, Rompers & Overalls 1%, Dresses 0%
+  6,482 | Up2date Fashion              | prod   118 | price  86% | avg 4.20 | low 11.7% | size  56% | W  83% | 1k/1k/1k/1k/0k | Lingerie, Sleep & Lounge 77%, Sleep & Lounge 10%, (none) 4%
+  6,455 | People Socks                 | prod    24 | price   0% | avg 4.55 | low  5.6% | size  34% | W   0% | 0k/1k/1k/1k/0k | Socks 96%, Active 3%
+  6,373 | WearAll                      | prod   615 | price  33% | avg 3.73 | low 21.6% | size  93% | W 100% | 1k/1k/1k/1k/0k | Sweaters 38%, Tops, Tees & Blouses 34%, Dresses 14%
+  6,332 | made2envy                    | prod   138 | price  32% | avg 3.66 | low 24.2% | size  95% | W  99% | 1k/2k/1k/0k/0k | Dresses 86%, Jumpsuits, Rompers & Overalls 8%, NEW ARRIVAL SPRING 2017 2%
+  6,277 | Lookbook Store               | prod   274 | price   1% | avg 4.06 | low 13.6% | size  89% | W 100% | 0k/0k/2k/2k/0k | Swimsuits & Cover Ups 36%, Dresses 30%, Suiting & Blazers 12%
+  6,248 | Star Vixen                   | prod   643 | price  16% | avg 3.78 | low 18.6% | size  98% | W 100% | 1k/2k/2k/0k/0k | Dresses 68%, Tops, Tees & Blouses 26%, Skirts 3%
+  6,112 | Modern Kiwi                  | prod   231 | price   6% | avg 4.18 | low 11.8% | size  74% | W 100% | 0k/2k/1k/0k/0k | Tops, Tees & Blouses 37%, Sweaters 33%, Dresses 17%
+  6,078 | Sheinside                    | prod   374 | price   0% | avg 3.46 | low 28.7% | size  83% | W 100% | 0k/4k/0k/0k/0k | Dresses 43%, Tops, Tees & Blouses 13%, Sweaters 12%
+  6,075 | Knocker                      | prod    73 | price  53% | avg 3.85 | low 20.2% | size  80% | W   0% | 0k/1k/1k/1k/0k | Underwear 91%, Socks 4%, Active 2%
+  6,058 | BLUETIME                     | prod   197 | price  11% | avg 3.85 | low 18.4% | size  84% | W  97% | 0k/0k/2k/1k/0k | Skirts 24%, Dresses 20%, Lingerie, Sleep & Lounge 17%
+  6,038 | Carole Martin                | prod    10 | price  30% | avg 4.24 | low 10.8% | size  99% | W 100% | 0k/0k/2k/1k/1k | Lingerie, Sleep & Lounge 100%
+  6,019 | UltraClub                    | prod   286 | price   8% | avg 4.21 | low 10.6% | size  77% | W  27% | 0k/1k/1k/1k/0k | Shirts 57%, Tops, Tees & Blouses 25%, Jackets & Coats 10%
+  5,952 | Harriton                     | prod   240 | price  35% | avg 4.24 | low  9.2% | size  67% | W  10% | 1k/1k/1k/1k/0k | Shirts 49%, Jackets & Coats 35%, Tops, Tees & Blouses 8%
+  5,941 | HUUSA                        | prod   264 | price   2% | avg 3.64 | low 24.7% | size  91% | W  99% | 0k/0k/2k/1k/0k | Dresses 53%, Jumpsuits, Rompers & Overalls 12%, Material : Polyester+Spandex 9%
+  5,915 | DEARCASE                     | prod    39 | price   7% | avg 3.89 | low 18.4% | size  99% | W  99% | 0k/0k/1k/2k/1k | Dresses 84%, Tops, Tees & Blouses 9%, Swimsuits & Cover Ups 3%
+  5,879 | Cfanny                       | prod   340 | price   1% | avg 3.62 | low 25.4% | size  94% | W  99% | 0k/1k/3k/1k/0k | Dresses 58%, Jumpsuits, Rompers & Overalls 20%, Swimsuits & Cover Ups 9%
+  5,795 | Maggie Tang                  | prod    71 | price  12% | avg 4.00 | low 15.5% | size  97% | W 100% | 0k/1k/2k/1k/0k | Dresses 67%, Tops, Tees & Blouses 25%, Lingerie, Sleep & Lounge 4%
+  5,779 | Blooming Jelly               | prod    77 | price   5% | avg 3.71 | low 21.8% | size  96% | W 100% | 0k/0k/2k/2k/0k | Swimsuits & Cover Ups 50%, Tops, Tees & Blouses 21%, Dresses 19%
+  5,719 | D&K Monarchy                 | prod    33 | price  12% | avg 3.78 | low 21.2% | size  76% | W 100% | 1k/2k/1k/0k/0k | Leggings 96%, Active 1%, Socks & Hosiery 0%
+  5,640 | 82 Days                      | prod   157 | price   9% | avg 4.15 | low 11.5% | size  92% | W 100% | 1k/1k/1k/0k/0k | Skirts 31%, Sweaters 24%, Tops, Tees & Blouses 22%
+  5,623 | Babyonlinedress              | prod   126 | price  38% | avg 3.70 | low 24.2% | size  97% | W 100% | 0k/0k/2k/2k/0k | Dresses 94%, Coats, Jackets & Vests 2%, Lingerie, Sleep & Lounge 1%
+  5,617 | 5.11                         | prod   218 | price  16% | avg 4.41 | low  8.6% | size  96% | W  19% | 0k/1k/1k/1k/0k | Active 64%, Shirts 14%, Jackets & Coats 11%
+  5,617 | Alivila.Y Fashion Corset     | prod    36 | price  25% | avg 3.75 | low 20.3% | size  98% | W 100% | 1k/1k/1k/1k/0k | Lingerie, Sleep & Lounge 99%, Dresses 0%, Shorts 0%
+  5,603 | Bottoms Out                  | prod   373 | price   4% | avg 3.74 | low 21.3% | size  97% | W  72% | 1k/1k/2k/0k/0k | Lingerie, Sleep & Lounge 72%, Sleep & Lounge 20%, Swim 2%
+  5,543 | Hot Hanger                   | prod    49 | price  24% | avg 3.42 | low 30.1% | size  90% | W 100% | 1k/2k/1k/0k/0k | Tops, Tees & Blouses 58%, Sweaters 36%, Dresses 4%
+  5,496 | Saucony                      | prod    83 | price  14% | avg 4.47 | low  6.5% | size  97% | W  28% | 0k/1k/2k/1k/0k | Active 72%, Socks & Hosiery 11%, Socks 6%
+  5,488 | thorlos                      | prod   155 | price  25% | avg 4.61 | low  4.8% | size  89% | W  27% | 1k/1k/1k/1k/0k | Active 87%, Socks 8%, Socks & Hosiery 3%
+  5,476 | SHAPERX                      | prod     4 | price   0% | avg 3.95 | low 16.9% | size  99% | W 100% | 0k/0k/2k/1k/1k | Lingerie, Sleep & Lounge 100%
+  5,442 | jeansian                     | prod   315 | price  32% | avg 3.41 | low 30.6% | size  94% | W   2% | 0k/1k/1k/1k/0k | Shirts 69%, Active 14%, Jeans 6%
+  5,436 | NINEXIS                      | prod    43 | price  44% | avg 3.84 | low 18.8% | size  99% | W 100% | 0k/0k/2k/1k/0k | Dresses 40%, Tops, Tees & Blouses 33%, Sweaters 12%
+  5,396 | Sofra                        | prod    92 | price  30% | avg 3.97 | low 16.4% | size  85% | W 100% | 0k/1k/1k/1k/0k | Tops, Tees & Blouses 30%, Lingerie, Sleep & Lounge 22%, Leggings 21%
+  5,386 | SSLR                         | prod   249 | price  17% | avg 4.05 | low 15.0% | size  97% | W   0% | 0k/1k/1k/1k/0k | Shirts 75%, Jackets & Coats 5%, Pants 5%
+  5,368 | Dressystar                   | prod   199 | price   1% | avg 4.32 | low  9.5% | size  92% | W 100% | 0k/0k/1k/2k/1k | Dresses 87%, Skirts 5%, (none) 5%
+  5,341 | Yelete                       | prod   291 | price  41% | avg 3.93 | low 17.4% | size  65% | W  99% | 0k/1k/1k/0k/0k | Leggings 71%, Dresses 10%, Socks & Hosiery 4%
+  5,320 | Dokotoo                      | prod    20 | price  10% | avg 3.78 | low 20.6% | size  98% | W 100% | 0k/0k/0k/3k/1k | Swimsuits & Cover Ups 41%, Tops, Tees & Blouses 32%, Shorts 22%
+  5,316 | OURS                         | prod   203 | price   9% | avg 3.60 | low 25.5% | size  87% | W  99% | 0k/0k/2k/1k/0k | Dresses 42%, Tops, Tees & Blouses 22%, Sweaters 13%
+  5,288 | Sport-Tek                    | prod   822 | price  18% | avg 4.26 | low  9.1% | size  81% | W  36% | 0k/1k/1k/1k/0k | Active 52%, Shirts 17%, Coats, Jackets & Vests 11%
+  5,284 | INGEAR                       | prod   543 | price  28% | avg 3.99 | low 15.6% | size  91% | W  97% | 0k/1k/1k/0k/0k | Swimsuits & Cover Ups 40%, Dresses 39%, Jumpsuits, Rompers & Overalls 6%
+  5,229 | KRISP                        | prod   286 | price   5% | avg 4.01 | low 15.5% | size  98% | W  97% | 0k/1k/1k/1k/0k | Dresses 48%, Tops, Tees & Blouses 29%, Skirts 10%
+  5,211 | RALPH LAUREN                 | prod 1,476 | price  14% | avg 4.19 | low 13.3% | size  73% | W  29% | 0k/1k/1k/1k/0k | Shirts 29%, Suits & Sport Coats 13%, Pants 12%
+  5,157 | Goddess                      | prod    40 | price  10% | avg 3.91 | low 18.2% | size  96% | W 100% | 1k/1k/1k/1k/0k | Lingerie, Sleep & Lounge 100%
+  5,154 | Tipi Toe                     | prod    89 | price  23% | avg 4.31 | low  9.6% | size   6% | W 100% | 0k/0k/1k/1k/1k | Socks & Hosiery 78%, Active 21%, 10% spandex 0%
+  5,139 | iLoveSIA                     | prod   157 | price   1% | avg 4.02 | low 15.4% | size  90% | W  85% | 0k/1k/1k/0k/0k | Leggings 22%, Coats, Jackets & Vests 20%, Active 18%
+  5,111 | PORT AND COMPANY             | prod   363 | price  20% | avg 4.32 | low  8.6% | size  87% | W  12% | 0k/1k/1k/1k/0k | Shirts 68%, Fashion Hoodies & Sweatshirts 12%, Tops, Tees & Blouses 12%
+  4,987 | Mooncolour                   | prod   131 | price   3% | avg 3.81 | low 20.3% | size  85% | W  45% | 0k/1k/1k/1k/0k | Tops, Tees & Blouses 26%, Active 23%, Fashion Hoodies & Sweatshirts 19%
+  4,965 | SlickBlue                    | prod    71 | price  23% | avg 3.89 | low 19.2% | size  93% | W 100% | 0k/1k/2k/0k/0k | Leggings 78%, Tops, Tees & Blouses 9%, Lingerie, Sleep & Lounge 5%
+  4,877 | AxParis                      | prod   997 | price  19% | avg 4.02 | low 14.3% | size  96% | W 100% | 0k/1k/1k/1k/0k | Dresses 92%, Sweaters 3%, Jumpsuits, Rompers & Overalls 1%
+  4,873 | Tidetell                     | prod    73 | price   1% | avg 4.13 | low 14.4% | size  86% | W  99% | 0k/1k/1k/1k/0k | Lingerie, Sleep & Lounge 84%, Dresses 8%, Swimsuits & Cover Ups 7%
+  4,838 | Yonala                       | prod    80 | price  20% | avg 3.79 | low 22.3% | size  98% | W 100% | 0k/0k/2k/1k/0k | Swimsuits & Cover Ups 64%, Tops, Tees & Blouses 9%, Sweaters 8%
+
+--- named candidates ---
+     10 | Levi's                       | prod     6 | price   0% | avg 4.60 | low  0.0% | size  10% | W   0% | 0k/0k/0k/0k/0k | Jackets & Coats 80%, Shirts 10%, Jeans 10%
+     33 | Calvin Klein                 | prod    21 | price   0% | avg 3.67 | low 27.3% | size  54% | W  57% | 0k/0k/0k/0k/0k | Underwear 42%, Fashion Hoodies & Sweatshirts 27%, Active 24%
+     83 | Champion                     | prod    46 | price  15% | avg 4.34 | low  9.6% | size  67% | W  24% | 0k/0k/0k/0k/0k | Active 80%, Lingerie, Sleep & Lounge 10%, Shirts 3%
+     30 | Fruit of the Loom            | prod     7 | price  14% | avg 4.37 | low 10.0% | size   0% | W   0% | 0k/0k/0k/0k/0k | Underwear 43%, Active 40%, Shirts 16%
+    387 | Carhartt                     | prod    38 | price  10% | avg 4.01 | low 13.4% | size  79% | W  66% | 0k/0k/0k/0k/0k | Jeans 35%, Shirts 32%, Shorts 12%
+  7,645 | Nike                         | prod 1,464 | price  12% | avg 4.28 | low 11.9% | size  73% | W  37% | 0k/1k/2k/1k/0k | Active 76%, Lingerie, Sleep & Lounge 10%, Shirts 8%
+ 11,335 | adidas                       | prod   746 | price  14% | avg 4.36 | low  9.4% | size  92% | W  16% | 1k/2k/2k/2k/1k | Active 48%, Underwear 32%, Lingerie, Sleep & Lounge 6%
+     35 | Tommy Hilfiger               | prod    21 | price   4% | avg 4.11 | low 14.3% | size  80% | W  22% | 0k/0k/0k/0k/0k | Active 25%, Shirts 14%, Jackets & Coats 14%
+    162 | Gildan                       | prod    47 | price  55% | avg 4.35 | low 11.1% | size  55% | W  12% | 0k/0k/0k/0k/0k | Shirts 53%, Active 44%, Tops, Tees & Blouses 2%
+      6 | LEE                          | prod     5 | price   0% | avg 4.50 | low  0.0% | size   0% | W  66% | 0k/0k/0k/0k/0k | Pants 66%, (none) 33%
+    103 | Wrangler                     | prod    37 | price  18% | avg 4.58 | low  3.9% | size  85% | W   0% | 0k/0k/0k/0k/0k | Jeans 89%, Shorts 4%, Active 3%
+     30 | Dickies                      | prod    28 | price  71% | avg 3.90 | low 23.3% | size  83% | W   0% | 0k/0k/0k/0k/0k | Jeans 70%, Shirts 26%, Active 3%
+  1,035 | Patagonia                    | prod   534 | price   6% | avg 4.50 | low  7.5% | size  82% | W  41% | 0k/0k/0k/0k/0k | Jackets & Coats 38%, Coats, Jackets & Vests 21%, Active 13%
+    938 | PUMA                         | prod   132 | price  11% | avg 4.44 | low  8.8% | size  24% | W  26% | 0k/0k/0k/0k/0k | Active 68%, Lingerie, Sleep & Lounge 11%, (none) 6%
+   (none) lucky brand
+    595 | GUESS                        | prod   241 | price  17% | avg 4.20 | low 13.1% | size  82% | W  62% | 0k/0k/0k/0k/0k | Jeans 25%, Jackets & Coats 21%, Tops, Tees & Blouses 18%
+      4 | Jockey                       | prod     2 | price   0% | avg 3.50 | low 25.0% | size  25% | W   0% | 0k/0k/0k/0k/0k | Underwear 100%
+      7 | Maidenform                   | prod     3 | price  33% | avg 4.14 | low 14.3% | size  71% | W 100% | 0k/0k/0k/0k/0k | Lingerie, Sleep & Lounge 100%
+      1 | Bali                         | prod     1 | price 100% | avg 5.00 | low  0.0% | size   0% | W 100% | 0k/0k/0k/0k/0k | Lingerie, Sleep & Lounge 100%
+   (none) playtex
+      5 | SPANX                        | prod     5 | price   0% | avg 4.20 | low 20.0% | size  80% | W 100% | 0k/0k/0k/0k/0k | Socks & Hosiery 80%, Jeans 20%
+   (none) amazon essentials
+   (none) goodthreads
+    213 | Russell Athletic             | prod    61 | price  18% | avg 3.92 | low 16.9% | size  66% | W  16% | 0k/0k/0k/0k/0k | Active 92%, Tops, Tees & Blouses 3%, (none) 2%
+    272 | Reebok                       | prod   165 | price   9% | avg 4.15 | low 13.2% | size  65% | W  20% | 0k/0k/0k/0k/0k | Active 45%, Swim 21%, Jackets & Coats 7%
+  2,235 | New Balance                  | prod   145 | price  12% | avg 4.02 | low 16.5% | size  94% | W  60% | 0k/0k/0k/0k/0k | Lingerie, Sleep & Lounge 50%, Underwear 15%, Socks 14%
+  5,211 | RALPH LAUREN                 | prod 1,476 | price  14% | avg 4.19 | low 13.3% | size  73% | W  29% | 0k/1k/1k/1k/0k | Shirts 29%, Suits & Sport Coats 13%, Pants 12%
+ 12,643 | Polo Ralph Lauren            | prod 1,652 | price  14% | avg 4.26 | low 12.2% | size  83% | W   2% | 1k/2k/3k/3k/1k | Shirts 43%, Underwear 23%, Active 10%
+   (none) nautica  similar: nautica jeans co 2, nauticalia 1
+      8 | IZOD                         | prod     2 | price 100% | avg 2.62 | low 62.5% | size   0% | W   0% | 0k/0k/0k/0k/0k | Active 100%
+   (none) vanity fair
+   (none) wacoal
+ 12,148 | Speedo                       | prod   248 | price  11% | avg 4.34 | low  8.2% | size  98% | W  24% | 2k/3k/3k/2k/0k | Swim 53%, Swimsuits & Cover Ups 22%, Active 21%
+ 15,031 | The North Face               | prod 4,429 | price   9% | avg 4.41 | low  9.4% | size  83% | W  64% | 1k/3k/5k/3k/1k | Coats, Jackets & Vests 50%, Jackets & Coats 27%, Active 13%
+ 26,763 | Columbia                     | prod   787 | price   8% | avg 4.42 | low  7.5% | size  88% | W  38% | 4k/6k/7k/5k/2k | Active 50%, Shirts 18%, Coats, Jackets & Vests 6%
+ 23,423 | Under Armour                 | prod 2,053 | price  10% | avg 4.31 | low 10.9% | size  89% | W  27% | 2k/5k/6k/5k/2k | Active 72%, Lingerie, Sleep & Lounge 11%, Underwear 5%
+ 38,711 | Hanes                        | prod   502 | price  22% | avg 4.09 | low 14.0% | size  80% | W  33% | 5k/9k/11k/8k/3k | Underwear 38%, Lingerie, Sleep & Lounge 28%, Sleep & Lounge 12%
+   (none) ugg  similar: ugg australia 4
+     32 | Roxy                         | prod    24 | price   4% | avg 4.34 | low  6.2% | size  71% | W  96% | 0k/0k/0k/0k/0k | Active 34%, (none) 18%, Swimsuits & Cover Ups 15%
+     12 | Billabong                    | prod    13 | price   7% | avg 4.08 | low  8.3% | size 100% | W  91% | 0k/0k/0k/0k/0k | Active 33%, Pants 25%, Fashion Hoodies & Sweatshirts 16%
+      5 | Quiksilver                   | prod     3 | price  33% | avg 3.20 | low 40.0% | size  40% | W  20% | 0k/0k/0k/0k/0k | Suits & Sport Coats 80%, (none) 20%
+    443 | Free People                  | prod   305 | price  15% | avg 3.99 | low 17.6% | size  67% | W  99% | 0k/0k/0k/0k/0k | Tops, Tees & Blouses 36%, Dresses 26%, Sweaters 13%
+   (none) lularoe
