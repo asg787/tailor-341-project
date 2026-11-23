@@ -36,7 +36,8 @@ See `report/cleaning_log.md` for every cleaning step and its row count.
 ### Option A: use the shared cleaned data (fast, recommended for teammates)
 
 1. Download `unfiltered_clean_data.zip` from the team's shared drive and unzip it so the CSVs are in `data/clean/`.
-2. Create the database and load it (step 3 below).
+2. Check your copy is identical to everyone else's: `python3 pipeline/checksums.py`
+3. Create the database and load it (step 3 below).
 
 ### Option B: rebuild everything from the raw data
 
@@ -80,6 +81,7 @@ To start over: `dropdb unfiltered`, then repeat step 3.
 | `pipeline/check_dataset.py` | Profiles the raw files (brand, price, size/color coverage); output in `report/dataset_check.md` |
 | `pipeline/brand_counts.py` | Lists the top clothing brands, used to choose the brand groups |
 | `pipeline/build_subset.py` | Filters and cleans the data, writes one CSV per table and the cleaning log |
+| `pipeline/checksums.py` | Writes / verifies `data/checksums.sha256` so everyone has identical data |
 | `sql/01_schema.sql` | Tables, keys and constraints |
 | `sql/02_seed_lookups.sql` | Aspect and issue codes the LLM may use |
 | `sql/10_load.sql` | Bulk-loads the CSVs in one transaction |
@@ -88,6 +90,11 @@ To start over: `dropdb unfiltered`, then repeat step 3.
 | `data/raw/`, `data/clean/` | Data files (not committed) |
 | `app/` | Streamlit dashboard (to come) |
 | `eval/` | Evaluation scripts and results (to come) |
+
+## Working together
+
+Branches, pull requests, the pre-commit safety hook, secrets and data versioning are described in
+[CONTRIBUTING.md](CONTRIBUTING.md). First step after cloning: `git config core.hooksPath .githooks`.
 
 ## Team
 

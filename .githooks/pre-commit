@@ -1,0 +1,38 @@
+#!/bin/sh
+# Pre-commit safety checks for Unfiltered. Enable once per clone with:
+#     git config core.hooksPath .githooks
+# Blocks: data files, secrets (.env, API keys) and anything over 5 MB.
+# To bypass in a real emergency: git commit --no-verify (please don't).
+
+MAX_BYTES=5000000
+fail=0
+
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+    case "$f" in
+        data/raw/*|data/clean/*.csv|*.json.gz|*.zip)
+            echo "BLOCKED: $f is a data file. Data is shared via the drive, not git (see README)."
+            fail=1 ;;
+        .env|*/.env)
+            echo "BLOCKED: $f holds secrets. Commit .env.example instead."
+            fail=1 ;;
+    esac
+    if [ -f "$f" ]; then
+        size=$(wc -c < "$f" | tr -d ' ')
+        if [ "$size" -gt "$MAX_BYTES" ]; then
+            echo "BLOCKED: $f is $size bytes (limit $MAX_BYTES)."
+            fail=1
+        fi
+    fi
+done
+
+# API keys accidentally pasted into code or notes
+if git diff --cached -U0 | grep -E '^\+' | grep -qE 'sk-ant-[A-Za-z0-9_-]{10,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}'; then
+    echo "BLOCKED: the staged changes contain what looks like an API key. Move it to .env."
+    fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+    echo "Commit stopped by .githooks/pre-commit."
+    exit 1
+fi
+exit 0
