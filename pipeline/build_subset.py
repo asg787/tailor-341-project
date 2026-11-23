@@ -73,6 +73,15 @@ def clean_category(cat, counts):
     return path
 
 
+def clean_features(raw):
+    """Listing bullet points as a JSON array: HTML removed, empty/oversized bullets dropped, max 12."""
+    if not isinstance(raw, list):
+        return "[]"
+    bullets = [clean_text(b) for b in raw if isinstance(b, str)]
+    bullets = [b for b in bullets if b and len(b) <= 500 and not CODE_IN_TITLE.search(b)]
+    return json.dumps(bullets[:12], ensure_ascii=False)
+
+
 def style_fields(style):
     size = color = None
     for k, v in (style or {}).items():
@@ -139,8 +148,10 @@ def main():
         price = parse_price(p.get("price"))
         counts["products: kept with a price"] += price is not None
         brand_name.setdefault(key, clean_brand(p["brand"]))
+        features = clean_features(p.get("feature"))
+        counts["products: kept with listing bullet points"] += features != "[]"
         product_rows.append([asin, brand_id[key], category_id[tuple(path)], title,
-                             "" if price is None else f"{price:.2f}"])
+                             "" if price is None else f"{price:.2f}", features])
         kept[asin] = key
     counts["products: kept"] = len(product_rows)
 
@@ -213,7 +224,7 @@ def main():
     write("brand", ["brand_id", "name", "name_key", "group_id"],
           [[i, brand_name.get(b, b), b, group_id[BRAND_GROUP[b]]] for b, i in brand_id.items()])
     write("category", ["category_id", "parent_id", "name", "depth"], category_rows)
-    write("product", ["asin", "brand_id", "category_id", "title", "price_usd"], product_rows)
+    write("product", ["asin", "brand_id", "category_id", "title", "price_usd", "features"], product_rows)
     write("review", ["review_id", "asin", "reviewer_id", "rating", "title", "body", "reviewed_on",
                      "verified", "helpful_votes", "size_label", "color_label", "has_photo"], review_rows)
 

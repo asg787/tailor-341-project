@@ -28,7 +28,9 @@ SELECT round(100.0 * avg((size_label IS NOT NULL)::int), 1)  AS pct_with_size,
        round(100.0 * avg(has_photo::int), 1)                  AS pct_with_photo,
        round(avg(length(body)))                               AS avg_review_chars
 FROM review;
-SELECT round(100.0 * avg((price_usd IS NOT NULL)::int), 1) AS pct_products_with_price FROM product;
+SELECT round(100.0 * avg((price_usd IS NOT NULL)::int), 1)          AS pct_products_with_price,
+       round(100.0 * avg((jsonb_array_length(features) > 0)::int), 1) AS pct_products_with_bullets
+FROM product;
 
 \echo '== Most common sizes'
 SELECT size_label, count(*) FROM review WHERE size_label IS NOT NULL

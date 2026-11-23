@@ -22,7 +22,7 @@ The resulting database holds **19,087 products in 351 categories and 300,669 rev
 ### 2.3 Important Attributes
 
 - **Review:** reviewer identifier, product identifier, star rating, title, text, date (day precision), verified-purchase flag, helpful votes, purchased size (87.7% of reviews) and color (86.5%), and whether the customer posted a photo (1.9%).
-- **Product:** title, brand, category path and listed price (only 8.3% of products, so price analyses are limited to priced products).
+- **Product:** title, brand, category path, listing bullet points such as "100% polyester" or "RELAXED FIT" (90.5% of products, stored as a JSONB array so listing claims can be compared with what reviewers say), and listed price (only 8.3% of products, so price analyses are limited to priced products).
 
 We drop reviewer names, which are personal data that no use case needs.
 
@@ -47,4 +47,4 @@ The pipeline runs in five scripted steps:
 4. `10_load.sql` bulk-loads all CSVs with `COPY` inside **one transaction**, so a single constraint violation rolls back the entire load, then runs `ANALYZE`. The full load of 300,669 reviews takes under two seconds.
 5. `11_checks.sql` reports row counts, date ranges and data-quality percentages.
 
-The LLM pipeline then writes each raw response into the extraction tables, where a trigger validates it (Section 6). Another team can reproduce the database with the commands in the README (about 25 minutes to download and 10 minutes to build), or load our cleaned CSVs directly to get an identical database.
+The LLM pipeline then writes each raw response into the extraction tables, where a trigger validates it (Section 6). Another team can reproduce the database with the commands in the README (about 25 minutes to download and 10 minutes to build), or download our cleaned CSVs from the repository's GitHub Release; SHA-256 checksums committed in the repository confirm that every copy is byte-identical.

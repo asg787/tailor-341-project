@@ -1,0 +1,69 @@
+// Tailor ER diagram source. Paste into https://dbdiagram.io, then Export > PNG for the report.
+// Core tables are built (sql/01_schema.sql). Person 2: add the extraction tables
+// (extraction_run, extraction, review_aspect, review_issue, quarantine) below when they exist.
+
+Table brand_group {
+  group_id smallint [pk]
+  name text [not null, unique]
+}
+
+Table brand {
+  brand_id smallint [pk]
+  name text [not null]
+  name_key text [not null, unique, note: 'lower-cased name used to merge spellings']
+  group_id smallint [not null, ref: > brand_group.group_id]
+}
+
+Table category {
+  category_id integer [pk]
+  parent_id integer [ref: > category.category_id, note: 'NULL only for the root']
+  name text [not null]
+  depth smallint [not null, note: '1 to 5']
+
+  indexes {
+    (parent_id, name) [unique]
+  }
+}
+
+Table product {
+  asin varchar(10) [pk]
+  brand_id smallint [not null, ref: > brand.brand_id]
+  category_id integer [not null, ref: > category.category_id]
+  title text [not null]
+  price_usd "numeric(8,2)" [note: 'NULL = not listed']
+  features jsonb [not null, note: 'listing bullet points (JSON array)']
+}
+
+Table review {
+  review_id bigint [pk]
+  asin varchar(10) [not null, ref: > product.asin]
+  reviewer_id varchar(32) [not null]
+  rating smallint [not null, note: '1 to 5']
+  title text [not null]
+  body text [not null]
+  reviewed_on date [not null, note: '2014-01-01 to 2018-12-31']
+  verified boolean [not null]
+  helpful_votes integer [not null, note: '>= 0']
+  size_label text
+  color_label text
+  has_photo boolean [not null]
+
+  indexes {
+    (reviewer_id, asin, reviewed_on) [unique, name: 'review_natural_key']
+  }
+}
+
+Table aspect {
+  aspect_code varchar(20) [pk]
+  label text [not null]
+}
+
+Table issue {
+  issue_code varchar(40) [pk]
+  aspect_code varchar(20) [not null, ref: > aspect.aspect_code]
+  label text [not null]
+
+  indexes {
+    (issue_code, aspect_code) [unique]
+  }
+}
