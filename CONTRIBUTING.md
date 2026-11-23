@@ -3,8 +3,8 @@
 ## One-time setup (each teammate)
 
 ```bash
-git clone https://github.com/<owner>/tailor.git
-cd tailor
+git clone https://github.com/asg787/tailor-341-project.git
+cd tailor-341-project
 git config core.hooksPath .githooks     # turn on the safety checks
 cp .env.example .env                    # add your own API key / database settings
 ```
