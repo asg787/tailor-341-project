@@ -34,16 +34,38 @@ GROUPS = {
 }
 BRAND_GROUP = {b: g for g, brands in GROUPS.items() for b in brands}
 
-# Standard letter sizes; anything else is kept as cleaned text (e.g. "32W x 30L", "10").
+# Size labels are kept as bought ("L (US 14)", "Medium / US 10", "36C") in the size lookup
+# table, which adds a standard letter size so fit analysis can group them.
 SIZE_MAP = {
     "xx-small": "XXS", "xxs": "XXS", "x-small": "XS", "xs": "XS", "small": "S", "s": "S",
     "medium": "M", "m": "M", "large": "L", "l": "L", "x-large": "XL", "xl": "XL",
-    "xx-large": "XXL", "xxl": "XXL", "2x": "XXL", "xxx-large": "3XL", "xxxl": "3XL", "3x": "3XL",
-    "4x-large": "4XL", "xxxx-large": "4XL", "4x": "4XL", "5x-large": "5XL", "5x": "5XL",
+    "xx-large": "XXL", "xxl": "XXL", "2xl": "XXL", "xxx-large": "3XL", "xxxl": "3XL", "3xl": "3XL",
+    "4x-large": "4XL", "xxxx-large": "4XL", "4xl": "4XL", "5x-large": "5XL", "5xl": "5XL",
+    "one size": "One Size", "one-size": "One Size", "os": "One Size",
 }
-JUNK_CATEGORY = re.compile(r"[:()%]|\d{2,}")   # breadcrumb entries that are really product text
+SIZE_SPLIT = re.compile(r"\s*[(/=,]\s*|\s+-\s+")      # "L (US 14)" -> "L", "XXL = 18-20" -> "XXL"
+BRA_SIZE = re.compile(r"^\d{2}(AA|A|B|C|DDD|DD|D|E|F|G|H)$", re.I)
+NUMERIC_SIZE = re.compile(r"^\d{1,2}(\.\d)?$|^\d{2}W?\s*x\s*\d{2}L?$", re.I)
+
+# Color names map to a family by keyword ("Tnf Black" -> black, "Navy Blue" -> navy).
+COLOR_FAMILIES = [
+    ("navy", r"navy"), ("black", r"black|ebony|onyx|jet"), ("white", r"white|ivory|cream|snow"),
+    ("grey", r"gr[ae]y|charcoal|heather|silver|slate|ash"), ("blue", r"blue|denim|indigo|teal|aqua|turquoise|sky"),
+    ("red", r"red|burgundy|wine|maroon|crimson|scarlet"), ("pink", r"pink|rose|blush|fuchsia|magenta|coral"),
+    ("purple", r"purple|violet|lavender|plum|lilac"), ("green", r"green|olive|mint|sage|army|khaki green"),
+    ("yellow", r"yellow|mustard|gold|lemon"), ("orange", r"orange|rust|peach|apricot"),
+    ("brown", r"brown|khaki|tan|camel|coffee|chocolate|mocha|cognac"), ("beige", r"beige|nude|taupe|sand|almond|latte|skin"),
+    ("multi", r"assorted|multi|print|plaid|floral|stripe|leopard|camo|pattern|tartan"),
+]
+COLOR_RE = [(fam, re.compile(rf"\b({pat})", re.I)) for fam, pat in COLOR_FAMILIES]
+
 MAX_CATEGORY_DEPTH = 5   # Clothing, Shoes & Jewelry > Women > Clothing > Lingerie, Sleep & Lounge > Lingerie
+MATERIAL_WORDS = re.compile(r"polyester|cotton|spandex|elastane|rayon|nylon|wool|leather|viscose|modal|acrylic|lycra", re.I)
+SMALL_WORDS = {"and", "&", "for", "of", "the", "with", "to", "in", "on", "or"}
 CODE_IN_TITLE = re.compile(r"\bvar |function\s*\(|window\.|\{|\}")
+SHIPPING_BULLET = re.compile(r"^(package dimensions|product dimensions|shipping weight|asin|item model number|"
+                             r"date first|domestic shipping|international shipping|upc|department|"
+                             r"amazon best sellers rank|average customer review)", re.I)
 
 
 def clean_text(t):
@@ -56,29 +78,41 @@ def clean_text(t):
     return t.strip()
 
 
-def clean_category(cat, counts):
-    """Keep the breadcrumb up to the first entry that is really product text.
+def is_category_name(part):
+    """Real Amazon category names are short, Title Case words ("Tops, Tees & Blouses").
+    Amazon sometimes appends product text instead: "Elastane,Polyester",
+    "Detachable faux fur on fixed hood", "68% Cotton", "Slim Fit,Autumn Cropped Denim Pants."."""
+    if not part or len(part) > 40 or re.search(r"[:()%\d]|,\S|\.$", part) or MATERIAL_WORDS.search(part):
+        return False
+    words = re.findall(r"[^\s,]+", part)
+    return all(w[0].isupper() or w.lower() in SMALL_WORDS for w in words)
 
-    Amazon appends feature text ("68% Cotton/28% Polyester", "cotton") after the
-    real breadcrumb, so we stop at the first entry that is long, lower-case or
-    contains digits/punctuation, and never go deeper than MAX_CATEGORY_DEPTH.
-    """
+
+def clean_category(cat, counts):
+    """Keep the breadcrumb up to the first entry that is not a real category, max 5 levels."""
     path = []
     for part in cat[:MAX_CATEGORY_DEPTH]:
         part = clean_text(part)
-        if not part or len(part) > 40 or part[0].islower() or JUNK_CATEGORY.search(part):
-            counts["products: category path cut at a junk entry"] += 1
+        if not is_category_name(part):
+            counts["products: category path cut at a non-category entry"] += 1
             break
         path.append(part)
     return path
 
 
-def clean_features(raw):
-    """Listing bullet points as a JSON array: HTML removed, empty/oversized bullets dropped, max 12."""
+def clean_features(raw, counts):
+    """Listing bullet points as a JSON array: HTML, shipping details and oversized bullets removed, max 12."""
     if not isinstance(raw, list):
         return "[]"
-    bullets = [clean_text(b) for b in raw if isinstance(b, str)]
-    bullets = [b for b in bullets if b and len(b) <= 500 and not CODE_IN_TITLE.search(b)]
+    bullets = []
+    for b in raw:
+        b = clean_text(b) if isinstance(b, str) else ""
+        if not b or len(b) > 500 or CODE_IN_TITLE.search(b):
+            continue
+        if SHIPPING_BULLET.search(b):
+            counts["products: shipping-detail bullet points removed"] += 1
+            continue
+        bullets.append(b)
     return json.dumps(bullets[:12], ensure_ascii=False)
 
 
@@ -89,10 +123,32 @@ def style_fields(style):
         if not v:
             continue
         if k.startswith("size"):
-            size = SIZE_MAP.get(v.lower(), v)[:40]
+            size = v[:40]
         elif k.startswith("color"):
             color = v[:60]
     return size, color
+
+
+def size_info(label):
+    """(standard letter size or None, size system) for a size label as bought."""
+    head = SIZE_SPLIT.split(label.strip(), maxsplit=1)[0].strip().lower()
+    std = SIZE_MAP.get(head) or SIZE_MAP.get(label.strip().lower())
+    if std:
+        return std, "one size" if std == "One Size" else "letter"
+    if BRA_SIZE.match(label.strip()):
+        return None, "bra"
+    if NUMERIC_SIZE.match(head) or NUMERIC_SIZE.match(label.strip()):
+        return None, "numeric"
+    return None, "other"
+
+
+def color_family(label):
+    families = {fam for fam, rx in COLOR_RE if rx.search(label)}
+    if families == {"navy", "blue"}:
+        return "navy"
+    if len(families) == 1:
+        return families.pop()
+    return "multi" if len(families) > 1 else "other"
 
 
 def main():
@@ -148,7 +204,7 @@ def main():
         price = parse_price(p.get("price"))
         counts["products: kept with a price"] += price is not None
         brand_name.setdefault(key, clean_brand(p["brand"]))
-        features = clean_features(p.get("feature"))
+        features = clean_features(p.get("feature"), counts)
         counts["products: kept with listing bullet points"] += features != "[]"
         product_rows.append([asin, brand_id[key], category_id[tuple(path)], title,
                              "" if price is None else f"{price:.2f}", features])
@@ -225,6 +281,11 @@ def main():
           [[i, brand_name.get(b, b), b, group_id[BRAND_GROUP[b]]] for b, i in brand_id.items()])
     write("category", ["category_id", "parent_id", "name", "depth"], category_rows)
     write("product", ["asin", "brand_id", "category_id", "title", "price_usd", "features"], product_rows)
+    sizes = sorted({r[9] for r in review_rows if r[9]})
+    colors = sorted({r[10] for r in review_rows if r[10]})
+    size_rows = [[s, *size_info(s)] for s in sizes]
+    write("size", ["size_label", "standard_size", "size_system"], [[s, std or "", sys_] for s, std, sys_ in size_rows])
+    write("color", ["color_label", "color_family"], [[c, color_family(c)] for c in colors])
     write("review", ["review_id", "asin", "reviewer_id", "rating", "title", "body", "reviewed_on",
                      "verified", "helpful_votes", "size_label", "color_label", "has_photo"], review_rows)
 
@@ -236,7 +297,13 @@ def main():
              f"Scope: Women's and Men's clothing, {len(brand_id)} brands in {len(group_id)} groups, reviews {FIRST_YEAR}-{LAST_YEAR}.",
              "", "## Row counts", "", "| Step | Rows |", "|---|---:|"]
     lines += [f"| {k} | {v:,} |" for k, v in counts.items()]
+    std_of = {s: std for s, std, _ in size_rows}
+    fam_of = {c: color_family(c) for c in colors}
+    with_std = sum(1 for r in review_rows if r[9] and std_of[r[9]])
+    with_fam = sum(1 for r in review_rows if r[10] and fam_of[r[10]] != "other")
     lines += ["", f"Categories: {len(category_rows):,}. Reviews with size: {100 * with_size / n:.1f}%, with color: {100 * with_color / n:.1f}%.",
+              f"Size labels: {len(sizes):,} distinct; {100 * with_std / n:.1f}% of reviews map to a standard letter size.",
+              f"Color labels: {len(colors):,} distinct; {100 * with_fam / n:.1f}% of reviews map to a named color family.",
               "", "## Reviews per brand", "", "| Group | Brand | Reviews |", "|---|---|---:|"]
     for g, brands in GROUPS.items():
         lines += [f"| {g} | {brand_name.get(b, b)} | {per_brand[b]:,} |" for b in brands]

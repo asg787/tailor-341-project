@@ -42,7 +42,7 @@ Ni, Li & McAuley, *Justifying Recommendations Using Distantly-Labeled Reviews an
 | | Rows |
 |---|---:|
 | Brand groups / brands | 3 / 17 |
-| Categories | 351 |
+| Categories | 224 |
 | Products | 19,087 |
 | Reviews (Jan 2014 – Oct 2018) | 300,669 |
 

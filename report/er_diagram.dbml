@@ -9,7 +9,7 @@ Table brand_group {
 
 Table brand {
   brand_id smallint [pk]
-  name text [not null]
+  name text [not null, unique]
   name_key text [not null, unique, note: 'lower-cased name used to merge spellings']
   group_id smallint [not null, ref: > brand_group.group_id]
 }
@@ -44,13 +44,25 @@ Table review {
   reviewed_on date [not null, note: '2014-01-01 to 2018-12-31']
   verified boolean [not null]
   helpful_votes integer [not null, note: '>= 0']
-  size_label text
-  color_label text
+  size_label text [ref: > size.size_label]
+  color_label text [ref: > color.color_label]
   has_photo boolean [not null]
+  is_synthetic boolean [not null, note: 'test reviews for the trust checks']
 
   indexes {
     (reviewer_id, asin, reviewed_on) [unique, name: 'review_natural_key']
   }
+}
+
+Table size {
+  size_label text [pk, note: 'as bought, e.g. L (US 14)']
+  standard_size text [note: 'XXS..5XL or One Size; NULL if not a letter size']
+  size_system text [not null, note: 'letter, one size, numeric, bra, other']
+}
+
+Table color {
+  color_label text [pk, note: 'as bought, e.g. Tnf Black']
+  color_family text [not null, note: 'black, navy, blue, ... multi, other']
 }
 
 Table aspect {
@@ -67,3 +79,87 @@ Table issue {
     (issue_code, aspect_code) [unique]
   }
 }
+
+// ---------------------------------------------------------------------------
+// PLANNED: extraction and provenance tables (Person 2 builds these in SQL).
+// If Person 2 changes the design, update this section and re-export the PNG.
+// ---------------------------------------------------------------------------
+
+Table extraction_run [note: 'PLANNED (Person 2). One row per LLM run or per human labeler.'] {
+  run_id integer [pk]
+  source varchar(5) [not null, note: 'llm or human']
+  model text [note: 'LLM model id; NULL for human runs']
+  prompt_version text [note: 'e.g. v1, v2; labeling-guide version for human runs']
+  instructions text [not null, note: 'full prompt or labeling guide']
+  labeler text [note: 'human runs only']
+  started_at timestamptz [not null]
+  finished_at timestamptz
+}
+
+Table extraction [note: 'PLANNED (Person 2). Raw output for one review in one run.'] {
+  run_id integer [not null, ref: > extraction_run.run_id]
+  review_id bigint [not null, ref: > review.review_id]
+  raw jsonb [not null, note: 'the LLM response as returned']
+  incentivized boolean [note: 'OPTIONAL: review discloses a free or discounted product']
+  input_tokens integer
+  output_tokens integer
+  latency_ms integer
+  created_at timestamptz [not null]
+
+  indexes {
+    (run_id, review_id) [pk]
+  }
+}
+
+Table review_aspect [note: 'PLANNED (Person 2). Validated facts: one row per aspect a review discusses.'] {
+  run_id integer [not null]
+  review_id bigint [not null]
+  aspect_code varchar(20) [not null, ref: > aspect.aspect_code]
+  sentiment smallint [not null, note: '-1, 0, +1']
+  evidence text [not null, note: 'quote that must appear in the review']
+
+  indexes {
+    (run_id, review_id, aspect_code) [pk]
+  }
+}
+
+Table review_issue [note: 'PLANNED (Person 2). Specific issues; the composite FK forces each issue under its own aspect.'] {
+  run_id integer [not null]
+  review_id bigint [not null]
+  aspect_code varchar(20) [not null]
+  issue_code varchar(40) [not null]
+  evidence text [not null]
+
+  indexes {
+    (run_id, review_id, issue_code) [pk]
+  }
+}
+
+Table quarantine [note: 'PLANNED (Person 2). Output rejected by validation, with the reason.'] {
+  run_id integer [not null]
+  review_id bigint [not null]
+  reason varchar(40) [not null, note: 'e.g. unknown_issue, issue_aspect_mismatch, evidence_not_in_review']
+  detail text
+
+  indexes {
+    (run_id, review_id, reason) [pk]
+  }
+}
+
+Table competitor_mention [note: 'OPTIONAL, PLANNED (Person 2). Other brands a reviewer compares the product to.'] {
+  run_id integer [not null]
+  review_id bigint [not null]
+  brand_text text [not null, note: 'brand as written in the review']
+  brand_id smallint [ref: > brand.brand_id, note: 'set when it is one of our 17 brands']
+  preference varchar(10) [not null, note: 'ours, theirs, neutral']
+
+  indexes {
+    (run_id, review_id, brand_text) [pk]
+  }
+}
+
+Ref: review_aspect.(run_id, review_id) > extraction.(run_id, review_id)
+Ref: review_issue.(run_id, review_id, aspect_code) > review_aspect.(run_id, review_id, aspect_code)
+Ref: review_issue.(issue_code, aspect_code) > issue.(issue_code, aspect_code)
+Ref: quarantine.(run_id, review_id) > extraction.(run_id, review_id)
+Ref: competitor_mention.(run_id, review_id) > extraction.(run_id, review_id)
