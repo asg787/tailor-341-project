@@ -17,12 +17,12 @@ Profiling the full category (Appendix A) found 556,587 Women's and Men's clothin
   - *Basics & Intimates:* Hanes, Warner's, David Archy, Duofold, Flexees, ExOfficio
 - **Reviews from January 2014 to October 2018** (the end of the dataset); earlier years are sparse.
 
-The resulting database holds **19,087 products in 351 categories and 300,669 reviews** (102 MB in PostgreSQL): 111,070 for Basics & Intimates, 110,492 for Women's Fast Fashion and 79,107 for Activewear & Outdoor. The LLM extraction runs on a stratified sample of these reviews (balanced by brand and star rating), of which 200 are labeled by hand as the reference set.
+The resulting database holds **19,087 products in 224 categories and 300,669 reviews** (102 MB in PostgreSQL): 111,070 for Basics & Intimates, 110,492 for Women's Fast Fashion and 79,107 for Activewear & Outdoor. The LLM extraction runs on a stratified sample of these reviews (balanced by brand and star rating), of which 200 are labeled by hand as the reference set.
 
 ### 2.3 Important Attributes
 
 - **Review:** reviewer identifier, product identifier, star rating, title, text, date (day precision), verified-purchase flag, helpful votes, purchased size (87.7% of reviews) and color (86.5%), and whether the customer posted a photo (1.9%).
-- **Product:** title, brand, category path, listing bullet points such as "100% polyester" or "RELAXED FIT" (90.5% of products, stored as a JSONB array so listing claims can be compared with what reviewers say), and listed price (only 8.3% of products, so price analyses are limited to priced products).
+- **Product:** title, brand, category path, listing bullet points such as "100% polyester" or "RELAXED FIT" (88.0% of products, stored as a JSONB array so listing claims can be compared with what reviewers say), and listed price (only 8.3% of products, so price analyses are limited to priced products).
 
 We drop reviewer names, which are personal data that no use case needs.
 
@@ -31,10 +31,10 @@ We drop reviewer names, which are personal data that no use case needs.
 A Python script (`build_subset.py`) streams both compressed files line by line and records every rule's effect in a cleaning log (Appendix B).
 
 1. **Product filter.** Keep products in Women's or Men's clothing whose normalized brand (case, spacing and a leading "by" removed) is one of the 17: 19,125 products. Remove 13 duplicate product records and 38 products whose title is leftover web-page code (one was 265,000 characters long): **19,087 products**.
-2. **Category tree.** Amazon appends feature text such as "68% Cotton/28% Polyester" to category paths. We cut each path at the first such entry and at five levels (1,218 paths shortened), giving a clean **351-node hierarchy**.
-3. **Price.** Convert text such as "$24.99" to a number; ranges and non-numeric values become NULL rather than guesses.
+2. **Category tree.** Amazon appends product text such as "68% Cotton/28% Polyester" or "Detachable faux fur on fixed hood" to category paths. We cut each path at the first entry that is not a Title Case category name and at five levels (1,648 paths shortened), giving a **224-node hierarchy**.
+3. **Price and bullet points.** Convert text such as "$24.99" to a number; ranges and non-numeric values become NULL rather than guesses. Remove 16,365 bullet points that are shipping details ("Package Dimensions: ...") rather than product claims.
 4. **Review filter.** Of 339,985 reviews of the kept products, remove 23,091 outside the time window, 356 with empty text, **15,696 duplicate copies** (Amazon shows one review on every color and size variant, so the same reviewer, day and text appears under several products) and 173 second reviews by the same reviewer of the same product on the same day: **300,669 reviews**.
-5. **Transformation.** Convert Unix timestamps to dates and vote text ("1,234") to integers; split the purchased-variant field into size and color, mapping letter sizes to a standard form ("X-Large" becomes "XL"); store a has-photo flag instead of image URLs.
+5. **Transformation.** Convert Unix timestamps to dates and vote text ("1,234") to integers, and store a has-photo flag instead of image URLs. Split the purchased variant into size and color, kept exactly as bought: 1,733 distinct size labels ("L (US 14)", "Medium / US 10") and 7,402 color names ("Tnf Black", "Latte Lift"). Two lookup tables add a standard letter size (covering 70.0% of reviews; the rest are bra, numeric or one-off sizes) and a color family (79.1% of reviews).
 6. **Suspicious duplicates are kept.** Identical text from *different* reviewers is not removed, because it is a fake-review signal for the trust analysis (Section 6). For the trust evaluation we also insert a small set of synthetic suspicious reviews, marked as synthetic and excluded from business insights.
 
 ### 2.5 Database Population and Reproducibility

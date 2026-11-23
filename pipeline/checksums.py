@@ -22,6 +22,8 @@ FILES = [
     "data/clean/brand.csv",
     "data/clean/category.csv",
     "data/clean/product.csv",
+    "data/clean/size.csv",
+    "data/clean/color.csv",
     "data/clean/review.csv",
 ]
 
