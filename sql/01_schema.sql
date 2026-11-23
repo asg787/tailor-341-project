@@ -6,7 +6,7 @@
 --   brand_group: group_id -> name;           name -> group_id
 --   brand:       brand_id -> name, name_key, group_id;   name_key -> brand_id
 --   category:    category_id -> parent_id, name, depth; (parent_id, name) -> category_id
---   product:     asin -> brand_id, category_id, title, price_usd
+--   product:     asin -> brand_id, category_id, title, price_usd, features
 --   review:      review_id -> all columns;   (reviewer_id, asin, reviewed_on) -> review_id
 --   aspect:      aspect_code -> label
 --   issue:       issue_code -> aspect_code, label
@@ -43,7 +43,11 @@ CREATE TABLE product (
     brand_id     SMALLINT NOT NULL REFERENCES brand (brand_id),
     category_id  INTEGER NOT NULL REFERENCES category (category_id),
     title        TEXT NOT NULL CHECK (btrim(title) <> ''),
-    price_usd    NUMERIC(8, 2) CHECK (price_usd > 0)          -- NULL = not listed
+    price_usd    NUMERIC(8, 2) CHECK (price_usd > 0),         -- NULL = not listed
+    -- Listing bullet points (material, fit claims, care), e.g. ["100% Tactel nylon", "RELAXED FIT: ..."].
+    -- Kept as a JSONB array: read-only, varies in length, and only ever searched as a whole
+    -- (e.g. features @> '["100% Cotton"]' or text search), so a separate table adds joins without benefit.
+    features     JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(features) = 'array')
 );
 
 CREATE TABLE review (

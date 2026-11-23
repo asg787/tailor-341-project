@@ -1,0 +1,22 @@
+# Optional: run PostgreSQL 16 in Docker instead of installing it.
+#   docker compose up -d
+# The project folder is mounted at /work, so the SQL scripts (and their relative
+# data/clean/ paths) run inside the container. See README, "Option: Docker".
+# Port 5434 on your machine avoids clashing with local PostgreSQL installs on 5432/5433.
+# Credentials are for local development only.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tailor
+      POSTGRES_USER: tailor
+      POSTGRES_PASSWORD: tailor
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./:/work
+    working_dir: /work
+
+volumes:
+  pgdata:
