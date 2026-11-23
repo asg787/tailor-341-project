@@ -1,4 +1,4 @@
--- Sanity checks after loading:  psql -d unfiltered -f sql/11_checks.sql
+-- Sanity checks after loading:  psql -d tailor -f sql/11_checks.sql
 
 \echo '== Row counts'
 SELECT 'brand_group' AS tbl, count(*) FROM brand_group

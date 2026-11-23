@@ -1,10 +1,19 @@
-# Unfiltered
+# Tailor
 
-**Turning fashion reviews into verified marketing insights.** CSDS 341 Final Project, Fall 2026.
+**Your reviews, measured.** CSDS 341 Final Project, Fall 2026.
 
-An LLM reads customer reviews and extracts structured facts (aspect, sentiment, issue, evidence quote).
-PostgreSQL validates every fact, records which model and prompt produced it, flags suspicious reviews,
-and serves a marketing dashboard. Demo data: Amazon clothing reviews, 17 brands in 3 competing groups.
+Tailor turns customer reviews into checked answers to the three decisions marketing makes every week:
+what to fix, what to say, and what to trust. An LLM reads each review and extracts structured facts
+(aspect, sentiment, issue, evidence quote). PostgreSQL validates every fact, records which model and
+prompt produced it, flags suspicious reviews, and serves a marketing dashboard where every answer links
+back to the quotes behind it. Demo data: Amazon clothing reviews, 17 brands in 3 competing groups.
+
+| Step | What Tailor does |
+|---|---|
+| **Measure** | Extracts what customers say about fit, quality, color, material and more |
+| **Fit** | Finds what's wrong and where: by size, color, product and brand |
+| **Alter** | Ranks what to fix first: rating drivers and emerging issues |
+| **Check the seams** | Flags reviews that look fake, so decisions rest on genuine feedback |
 
 ## Data
 
@@ -35,7 +44,7 @@ See `report/cleaning_log.md` for every cleaning step and its row count.
 
 ### Option A: use the shared cleaned data (fast, recommended for teammates)
 
-1. Download `unfiltered_clean_data.zip` from the team's shared drive and unzip it so the CSVs are in `data/clean/`.
+1. Download `tailor_clean_data.zip` from the team's shared drive and unzip it so the CSVs are in `data/clean/`.
 2. Check your copy is identical to everyone else's: `python3 pipeline/checksums.py`
 3. Create the database and load it (step 3 below).
 
@@ -63,15 +72,15 @@ Run from the project folder. With a default macOS PostgreSQL install, add `-U po
 (or run `export PGUSER=postgres` once).
 
 ```bash
-createdb unfiltered
-psql -d unfiltered -f sql/01_schema.sql
-psql -d unfiltered -f sql/02_seed_lookups.sql
-psql -d unfiltered -f sql/10_load.sql
-psql -d unfiltered -f sql/11_checks.sql
+createdb tailor
+psql -d tailor -f sql/01_schema.sql
+psql -d tailor -f sql/02_seed_lookups.sql
+psql -d tailor -f sql/10_load.sql
+psql -d tailor -f sql/11_checks.sql
 ```
 
 The load runs in one transaction (all or nothing) and takes a few seconds.
-To start over: `dropdb unfiltered`, then repeat step 3.
+To start over: `dropdb tailor`, then repeat step 3.
 
 ## Repo layout
 

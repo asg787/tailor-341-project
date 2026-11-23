@@ -1,5 +1,5 @@
 -- Load the cleaned CSVs. Run from the PROJECT FOLDER (paths are relative to it):
---     psql -d unfiltered -f sql/10_load.sql
+--     psql -d tailor -f sql/10_load.sql
 -- One transaction: if any row violates a constraint, nothing is committed.
 -- Run on empty tables; to start over, drop and recreate the database.
 

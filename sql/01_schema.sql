@@ -1,5 +1,5 @@
--- Unfiltered: core schema (catalog + reviews + issue taxonomy)
--- Run once on an empty database:  psql -d unfiltered -f sql/01_schema.sql
+-- Tailor: core schema (catalog + reviews + issue taxonomy)
+-- Run once on an empty database:  psql -d tailor -f sql/01_schema.sql
 -- Requires PostgreSQL 15+ (UNIQUE NULLS NOT DISTINCT).
 --
 -- Functional dependencies (Section 3):

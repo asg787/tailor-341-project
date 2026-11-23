@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pre-commit safety checks for Unfiltered. Enable once per clone with:
+# Pre-commit safety checks for Tailor. Enable once per clone with:
 #     git config core.hooksPath .githooks
 # Blocks: data files, secrets (.env, API keys) and anything over 5 MB.
 # To bypass in a real emergency: git commit --no-verify (please don't).

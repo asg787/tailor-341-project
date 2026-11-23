@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the cleaned Unfiltered subset from the raw Amazon Review Data (2018) files.
+"""Build the cleaned Tailor subset from the raw Amazon Review Data (2018) files.
 
 Keeps Women's and Men's clothing from 17 brands in 3 competing groups,
 reviews from 2014-2018, and writes one CSV per table to data/clean/ plus a

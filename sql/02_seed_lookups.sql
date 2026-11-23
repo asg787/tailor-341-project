@@ -1,6 +1,6 @@
 -- Aspect and issue codes for fashion reviews. Edit to match the team's final list
 -- before running any LLM extraction (the prompt uses the same codes).
--- psql -d unfiltered -f sql/02_seed_lookups.sql
+-- psql -d tailor -f sql/02_seed_lookups.sql
 
 INSERT INTO aspect (aspect_code, label) VALUES
     ('fit',       'Fit and sizing'),
