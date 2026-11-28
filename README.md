@@ -124,7 +124,82 @@ Connect other tools to `localhost:5434`, database `tailor`, user and password `t
 
 ### 3. Dashboard
 
-Coming soon (`app/`).
+### 3. Apply the physical design
+
+After loading the database, apply the selected index
+and materialized view:
+
+```bash
+psql -d tailor -f sql/20_physical_design.sql
+```
+
+For Docker:
+
+```bash
+docker compose exec db psql -U tailor -d tailor -f sql/20_physical_design.sql
+```
+
+These optimizations were selected based on query
+performance, storage requirements, and insertion overhead.
+
+### 4. Run the dashboard
+
+From the project root, create a Python virtual environment
+and install the dashboard dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r app/requirements.txt
+```
+
+Create a local environment configuration:
+
+```bash
+cp .env.example .env
+```
+
+Update the PostgreSQL connection settings in `.env`
+to match your local database. For Docker, use port 5434.
+
+Launch the dashboard:
+
+```bash
+streamlit run app/dashboard.py
+```
+
+Open http://localhost:8501 in your browser.
+
+The dashboard provides interactive visualizations of
+brand performance, customer satisfaction, rating trends,
+product attributes, and database performance.
+
+### 5. Physical design evaluation
+
+The physical design experiments compare baseline query
+performance against alternative composite indexes,
+a partial covering index, and a materialized view.
+
+The product-level index experiments were repeated five
+times, with median execution times used for comparison.
+
+| Index configuration | Median execution time | Speedup |
+|---|---:|---:|
+| Baseline | 14.460 ms | 1.00x |
+| ASIN-first composite | 0.185 ms | 78.16x |
+| Date-first composite | 2.096 ms | 6.90x |
+| Partial covering index | 0.134 ms | 107.91x |
+
+The partial covering index was selected for product-level
+review retrieval. A materialized view was selected for
+frequently accessed brand-level summaries.
+
+The experimental scripts, execution plans, storage
+measurements, and insertion overhead results are available
+in `eval/`.
+
+See [Physical Design Evaluation](eval/physical_design_summary.md)
+for the full results and trade-offs.
 
 ## Repo layout
 
@@ -142,8 +217,10 @@ Coming soon (`app/`).
 | `report/` | Report sections, ER diagram source, dataset check, brand candidates, cleaning log |
 | `docker-compose.yml` | Optional PostgreSQL 16 in Docker |
 | `data/raw/`, `data/clean/` | Data files (not committed) |
-| `app/` | Streamlit dashboard (to come) |
-| `eval/` | Evaluation scripts and results (to come) |
+| `sql/workload.sql` | Analytical SQL queries for customer satisfaction and brand trends |
+| `sql/20_physical_design.sql` | Selected index and materialized view |
+| `app/` | Interactive Streamlit dashboard and database connectivity |
+| `eval/` | Physical design experiments, execution plans, and performance results |
 
 ## Working together
 
