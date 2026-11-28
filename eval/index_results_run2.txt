@@ -1,0 +1,110 @@
+Timing is on.
+Time: 42.170 ms
+Target product: B006SRTFGY
+VACUUM
+Time: 167.038 ms
+BASELINE
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=13083.14..13164.58 rows=698 width=14) (actual time=14.917..16.320 rows=809 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=9950
+   ->  Sort  (cost=12083.12..12083.99 rows=349 width=14) (actual time=12.969..12.978 rows=270 loops=3)
+         Sort Key: reviewed_on
+         Sort Method: quicksort  Memory: 38kB
+         Buffers: shared hit=9950
+         Worker 0:  Sort Method: quicksort  Memory: 34kB
+         Worker 1:  Sort Method: quicksort  Memory: 33kB
+         ->  Parallel Seq Scan on review  (cost=0.00..12068.38 rows=349 width=14) (actual time=2.091..12.907 rows=270 loops=3)
+               Filter: ((NOT is_synthetic) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date) AND ((asin)::text = 'B006SRTFGY'::text))
+               Rows Removed by Filter: 99953
+               Buffers: shared hit=9876
+ Planning:
+   Buffers: shared hit=33
+ Planning Time: 0.086 ms
+ Execution Time: 16.348 ms
+(18 rows)
+
+Time: 16.882 ms
+COMPOSITE INDEX - ASIN FIRST
+CREATE INDEX
+Time: 175.192 ms
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_exp_asin_date on review  (cost=0.42..2029.38 rows=837 width=14) (actual time=0.028..0.180 rows=809 loops=1)
+   Index Cond: (((asin)::text = 'B006SRTFGY'::text) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date))
+   Filter: (NOT is_synthetic)
+   Buffers: shared hit=138 read=5
+ Planning:
+   Buffers: shared hit=18 read=1
+ Planning Time: 0.184 ms
+ Execution Time: 0.208 ms
+(8 rows)
+
+Time: 0.519 ms
+ index_size 
+------------
+ 8128 kB
+(1 row)
+
+Time: 0.093 ms
+DROP INDEX
+Time: 0.444 ms
+COMPOSITE INDEX - DATE FIRST
+CREATE INDEX
+Time: 184.479 ms
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4241.87..4243.96 rows=837 width=14) (actual time=2.432..2.448 rows=809 loops=1)
+   Sort Key: reviewed_on
+   Sort Method: quicksort  Memory: 56kB
+   Buffers: shared hit=60 read=213
+   ->  Bitmap Heap Scan on review  (cost=1661.51..4201.24 rows=837 width=14) (actual time=2.264..2.380 rows=809 loops=1)
+         Recheck Cond: ((reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date) AND ((asin)::text = 'B006SRTFGY'::text))
+         Filter: (NOT is_synthetic)
+         Heap Blocks: exact=60
+         Buffers: shared hit=60 read=213
+         ->  Bitmap Index Scan on idx_exp_date_asin  (cost=0.00..1661.30 rows=837 width=0) (actual time=2.255..2.256 rows=809 loops=1)
+               Index Cond: ((reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date) AND ((asin)::text = 'B006SRTFGY'::text))
+               Buffers: shared read=213
+ Planning:
+   Buffers: shared hit=19 read=1
+ Planning Time: 0.144 ms
+ Execution Time: 2.473 ms
+(16 rows)
+
+Time: 2.757 ms
+ index_size 
+------------
+ 8128 kB
+(1 row)
+
+Time: 0.072 ms
+DROP INDEX
+Time: 0.369 ms
+COVERING INDEX
+CREATE INDEX
+Time: 257.972 ms
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Only Scan using idx_exp_covering on review  (cost=0.42..43.25 rows=837 width=14) (actual time=0.039..0.116 rows=809 loops=1)
+   Index Cond: ((asin = 'B006SRTFGY'::text) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date))
+   Heap Fetches: 0
+   Buffers: shared hit=1 read=8
+ Planning:
+   Buffers: shared hit=25 read=1
+ Planning Time: 0.180 ms
+ Execution Time: 0.140 ms
+(8 rows)
+
+Time: 0.541 ms
+ index_size 
+------------
+ 14 MB
+(1 row)
+
+Time: 0.086 ms
+DROP INDEX
+Time: 0.455 ms
+Timing is off.
