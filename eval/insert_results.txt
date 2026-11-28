@@ -10,7 +10,7 @@ Time: 12.068 ms
 BASELINE INSERT
 BEGIN
 Time: 0.050 ms
-                                                       QUERY PLAN                                                        
+                                                       QUERY PLAN
 -------------------------------------------------------------------------------------------------------------------------
  Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=24.807..24.807 rows=0 loops=1)
    Buffers: shared hit=22, local hit=68859 read=24 dirtied=503 written=992
@@ -28,7 +28,7 @@ Time: 249.107 ms
 ASIN FIRST INSERT
 BEGIN
 Time: 0.043 ms
-                                                       QUERY PLAN                                                        
+                                                       QUERY PLAN
 -------------------------------------------------------------------------------------------------------------------------
  Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=44.848..44.848 rows=0 loops=1)
    Buffers: shared hit=16, local hit=120181 read=1218 dirtied=576 written=1345
@@ -48,7 +48,7 @@ Time: 234.548 ms
 DATE FIRST INSERT
 BEGIN
 Time: 0.062 ms
-                                                       QUERY PLAN                                                        
+                                                       QUERY PLAN
 -------------------------------------------------------------------------------------------------------------------------
  Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=51.619..51.620 rows=0 loops=1)
    Buffers: shared hit=17, local hit=117443 read=4512 dirtied=3561 written=3429
@@ -68,7 +68,7 @@ Time: 232.151 ms
 COVERING INDEX INSERT
 BEGIN
 Time: 0.068 ms
-                                                       QUERY PLAN                                                        
+                                                       QUERY PLAN
 -------------------------------------------------------------------------------------------------------------------------
  Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=45.868..45.868 rows=0 loops=1)
    Buffers: shared hit=23, local hit=120481 read=1595 dirtied=652 written=824

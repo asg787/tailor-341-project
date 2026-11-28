@@ -2,7 +2,7 @@ Timing is on.
 ANALYZE
 Time: 293.045 ms
 STANDARD QUERY
-                                                                             QUERY PLAN                                                                              
+                                                                             QUERY PLAN
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Sort  (cost=15715.05..15715.09 rows=17 width=89) (actual time=47.328..48.873 rows=17 loops=1)
    Sort Key: (round(((100.0 * (count(*) FILTER (WHERE (r.rating <= 2)))::numeric) / (count(*))::numeric), 2)) DESC
@@ -59,7 +59,7 @@ Time: 41.516 ms
 ANALYZE
 Time: 0.427 ms
 MATERIALIZED VIEW QUERY
-                                                      QUERY PLAN                                                       
+                                                      QUERY PLAN
 -----------------------------------------------------------------------------------------------------------------------
  Sort  (cost=1.52..1.56 rows=17 width=39) (actual time=0.005..0.006 rows=17 loops=1)
    Sort Key: negative_review_pct DESC
@@ -75,7 +75,7 @@ MATERIALIZED VIEW QUERY
 
 Time: 0.196 ms
 MATERIALIZED VIEW SIZE
- view_size 
+ view_size
 -----------
  16 kB
 (1 row)

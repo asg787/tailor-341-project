@@ -4,7 +4,7 @@ Target product: B006SRTFGY
 VACUUM
 Time: 160.315 ms
 BASELINE
-                                                                            QUERY PLAN                                                                             
+                                                                            QUERY PLAN
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Gather Merge  (cost=13083.94..13169.11 rows=730 width=14) (actual time=13.093..14.273 rows=809 loops=1)
    Workers Planned: 2
@@ -30,7 +30,7 @@ Time: 14.759 ms
 COMPOSITE INDEX - ASIN FIRST
 CREATE INDEX
 Time: 161.289 ms
-                                                             QUERY PLAN                                                             
+                                                             QUERY PLAN
 ------------------------------------------------------------------------------------------------------------------------------------
  Index Scan using idx_exp_asin_date on review  (cost=0.42..2136.56 rows=876 width=14) (actual time=0.020..0.159 rows=809 loops=1)
    Index Cond: (((asin)::text = 'B006SRTFGY'::text) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date))
@@ -43,7 +43,7 @@ Time: 161.289 ms
 (8 rows)
 
 Time: 0.486 ms
- index_size 
+ index_size
 ------------
  8128 kB
 (1 row)
@@ -54,7 +54,7 @@ Time: 0.450 ms
 COMPOSITE INDEX - DATE FIRST
 CREATE INDEX
 Time: 185.043 ms
-                                                                   QUERY PLAN                                                                   
+                                                                   QUERY PLAN
 ------------------------------------------------------------------------------------------------------------------------------------------------
  Sort  (cost=4295.62..4297.81 rows=876 width=14) (actual time=2.053..2.069 rows=809 loops=1)
    Sort Key: reviewed_on
@@ -75,7 +75,7 @@ Time: 185.043 ms
 (16 rows)
 
 Time: 2.399 ms
- index_size 
+ index_size
 ------------
  8128 kB
 (1 row)
@@ -86,7 +86,7 @@ Time: 0.317 ms
 COVERING INDEX
 CREATE INDEX
 Time: 223.399 ms
-                                                             QUERY PLAN                                                             
+                                                             QUERY PLAN
 ------------------------------------------------------------------------------------------------------------------------------------
  Index Only Scan using idx_exp_covering on review  (cost=0.42..44.13 rows=876 width=14) (actual time=0.035..0.110 rows=809 loops=1)
    Index Cond: ((asin = 'B006SRTFGY'::text) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date))
@@ -99,7 +99,7 @@ Time: 223.399 ms
 (8 rows)
 
 Time: 0.475 ms
- index_size 
+ index_size
 ------------
  14 MB
 (1 row)

@@ -1,5 +1,5 @@
 ANALYZE
-                                                                          QUERY PLAN                                                                           
+                                                                          QUERY PLAN
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
  Finalize GroupAggregate  (cost=15143.53..15148.01 rows=17 width=49) (actual time=43.792..45.178 rows=17 loops=1)
    Group Key: b.name
@@ -45,7 +45,7 @@ ANALYZE
  Execution Time: 45.234 ms
 (42 rows)
 
-                                                                          QUERY PLAN                                                                           
+                                                                          QUERY PLAN
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
  Sort  (cost=27178.53..27178.55 rows=11 width=14) (actual time=36.051..36.084 rows=809 loops=1)
    Sort Key: r.reviewed_on
@@ -85,7 +85,7 @@ ANALYZE
  Execution Time: 36.121 ms
 (36 rows)
 
-                                                                       QUERY PLAN                                                                        
+                                                                       QUERY PLAN
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
  Finalize GroupAggregate  (cost=14078.59..14546.07 rows=1726 width=44) (actual time=22.935..24.223 rows=19 loops=1)
    Group Key: ((date_trunc('quarter'::text, (r.reviewed_on)::timestamp with time zone))::date)
@@ -132,4 +132,3 @@ ANALYZE
  Planning Time: 0.142 ms
  Execution Time: 24.248 ms
 (44 rows)
-
