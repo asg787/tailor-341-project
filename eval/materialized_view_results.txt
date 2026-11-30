@@ -1,0 +1,89 @@
+Timing is on.
+ANALYZE
+Time: 293.045 ms
+STANDARD QUERY
+                                                                             QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=15715.05..15715.09 rows=17 width=89) (actual time=47.328..48.873 rows=17 loops=1)
+   Sort Key: (round(((100.0 * (count(*) FILTER (WHERE (r.rating <= 2)))::numeric) / (count(*))::numeric), 2)) DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=12461
+   ->  Finalize GroupAggregate  (cost=15709.93..15714.70 rows=17 width=89) (actual time=47.294..48.864 rows=17 loops=1)
+         Group Key: b.name
+         Buffers: shared hit=12461
+         ->  Gather Merge  (cost=15709.93..15713.90 rows=34 width=57) (actual time=47.165..48.719 rows=51 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=12461
+               ->  Sort  (cost=14709.91..14709.95 rows=17 width=57) (actual time=43.683..43.686 rows=17 loops=3)
+                     Sort Key: b.name
+                     Sort Method: quicksort  Memory: 26kB
+                     Buffers: shared hit=12461
+                     Worker 0:  Sort Method: quicksort  Memory: 26kB
+                     Worker 1:  Sort Method: quicksort  Memory: 26kB
+                     ->  Partial HashAggregate  (cost=14709.39..14709.56 rows=17 width=57) (actual time=43.635..43.638 rows=17 loops=3)
+                           Group Key: b.name
+                           Batches: 1  Memory Usage: 24kB
+                           Buffers: shared hit=12445
+                           Worker 0:  Batches: 1  Memory Usage: 24kB
+                           Worker 1:  Batches: 1  Memory Usage: 24kB
+                           ->  Hash Join  (cost=1274.84..13143.40 rows=125279 width=11) (actual time=4.446..34.441 rows=100223 loops=3)
+                                 Hash Cond: (p.brand_id = b.brand_id)
+                                 Buffers: shared hit=12445
+                                 ->  Hash Join  (cost=1273.46..12731.18 rows=125279 width=4) (actual time=4.411..26.602 rows=100223 loops=3)
+                                       Hash Cond: ((r.asin)::text = (p.asin)::text)
+                                       Buffers: shared hit=12414
+                                       ->  Parallel Seq Scan on review r  (cost=0.00..11128.79 rows=125279 width=13) (actual time=0.011..11.750 rows=100223 loops=3)
+                                             Filter: (NOT is_synthetic)
+                                             Buffers: shared hit=9876
+                                       ->  Hash  (cost=1034.87..1034.87 rows=19087 width=13) (actual time=4.350..4.351 rows=19087 loops=3)
+                                             Buckets: 32768  Batches: 1  Memory Usage: 1114kB
+                                             Buffers: shared hit=2532
+                                             ->  Seq Scan on product p  (cost=0.00..1034.87 rows=19087 width=13) (actual time=0.020..2.255 rows=19087 loops=3)
+                                                   Buffers: shared hit=2532
+                                 ->  Hash  (cost=1.17..1.17 rows=17 width=11) (actual time=0.022..0.023 rows=17 loops=3)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=3
+                                       ->  Seq Scan on brand b  (cost=0.00..1.17 rows=17 width=11) (actual time=0.017..0.018 rows=17 loops=3)
+                                             Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=136
+ Planning Time: 0.275 ms
+ Execution Time: 48.931 ms
+(46 rows)
+
+Time: 49.989 ms
+CREATE MATERIALIZED VIEW
+SELECT 17
+Time: 41.516 ms
+ANALYZE
+Time: 0.427 ms
+MATERIALIZED VIEW QUERY
+                                                      QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1.52..1.56 rows=17 width=39) (actual time=0.005..0.006 rows=17 loops=1)
+   Sort Key: negative_review_pct DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=1
+   ->  Seq Scan on mv_exp_brand_summary  (cost=0.00..1.17 rows=17 width=39) (actual time=0.001..0.002 rows=17 loops=1)
+         Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=20
+ Planning Time: 0.059 ms
+ Execution Time: 0.010 ms
+(10 rows)
+
+Time: 0.196 ms
+MATERIALIZED VIEW SIZE
+ view_size
+-----------
+ 16 kB
+(1 row)
+
+Time: 0.131 ms
+REFRESH MATERIALIZED VIEW
+REFRESH MATERIALIZED VIEW
+Time: 38.941 ms
+DROP MATERIALIZED VIEW
+Time: 0.627 ms
+Timing is off.

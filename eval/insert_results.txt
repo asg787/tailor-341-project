@@ -1,0 +1,90 @@
+Timing is on.
+SELECT 10000
+Time: 13.284 ms
+CREATE TABLE
+Time: 4.530 ms
+INSERT 0 300669
+Time: 1141.899 ms (00:01.142)
+UPDATE 10000
+Time: 12.068 ms
+BASELINE INSERT
+BEGIN
+Time: 0.050 ms
+                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------
+ Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=24.807..24.807 rows=0 loops=1)
+   Buffers: shared hit=22, local hit=68859 read=24 dirtied=503 written=992
+   ->  Seq Scan on insert_sample  (cost=0.00..901.70 rows=19170 width=269) (actual time=0.007..1.081 rows=10000 loops=1)
+         Buffers: local hit=710
+ Planning Time: 0.019 ms
+ Execution Time: 24.813 ms
+(6 rows)
+
+Time: 24.942 ms
+ROLLBACK
+Time: 0.255 ms
+CREATE INDEX
+Time: 249.107 ms
+ASIN FIRST INSERT
+BEGIN
+Time: 0.043 ms
+                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------
+ Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=44.848..44.848 rows=0 loops=1)
+   Buffers: shared hit=16, local hit=120181 read=1218 dirtied=576 written=1345
+   ->  Seq Scan on insert_sample  (cost=0.00..901.70 rows=19170 width=269) (actual time=0.071..3.057 rows=10000 loops=1)
+         Buffers: local read=710 written=506
+ Planning Time: 0.025 ms
+ Execution Time: 44.856 ms
+(6 rows)
+
+Time: 45.041 ms
+ROLLBACK
+Time: 0.054 ms
+DROP INDEX
+Time: 3.914 ms
+CREATE INDEX
+Time: 234.548 ms
+DATE FIRST INSERT
+BEGIN
+Time: 0.062 ms
+                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------
+ Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=51.619..51.620 rows=0 loops=1)
+   Buffers: shared hit=17, local hit=117443 read=4512 dirtied=3561 written=3429
+   ->  Seq Scan on insert_sample  (cost=0.00..901.70 rows=19170 width=269) (actual time=0.015..2.694 rows=10000 loops=1)
+         Buffers: local read=710 written=368
+ Planning Time: 0.025 ms
+ Execution Time: 51.628 ms
+(6 rows)
+
+Time: 51.869 ms
+ROLLBACK
+Time: 0.088 ms
+DROP INDEX
+Time: 4.715 ms
+CREATE INDEX
+Time: 232.151 ms
+COVERING INDEX INSERT
+BEGIN
+Time: 0.068 ms
+                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------
+ Insert on review_test  (cost=0.00..901.70 rows=0 width=0) (actual time=45.868..45.868 rows=0 loops=1)
+   Buffers: shared hit=23, local hit=120481 read=1595 dirtied=652 written=824
+   ->  Seq Scan on insert_sample  (cost=0.00..901.70 rows=19170 width=269) (actual time=0.014..3.535 rows=10000 loops=1)
+         Buffers: local read=710 written=117
+ Planning Time: 0.026 ms
+ Execution Time: 45.876 ms
+(6 rows)
+
+Time: 46.072 ms
+ROLLBACK
+Time: 0.086 ms
+DROP INDEX
+Time: 10.586 ms
+DROP TABLE
+Time: 42.069 ms
+DROP TABLE
+Time: 12.913 ms
+Timing is off.
