@@ -1,5 +1,6 @@
-# how scripts are talking to postgres
-psycopg[binary]>=3.3
+# Pipeline scripts (extract.py, labels.py) talk to PostgreSQL with psycopg 3.
+# >=3.1 so it installs on macOS's built-in Python 3.9 (psycopg 3.3+ needs Python 3.10+).
+psycopg[binary]>=3.1
 
-# for Mac users, there might be some certificate issues
+# Fixes SSL certificate errors with python.org Python on macOS
 certifi>=2024.2

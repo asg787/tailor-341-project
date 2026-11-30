@@ -1,4 +1,4 @@
-# Data files are large, so we get them with the scripts or the shared drive
+# Data files are large: get them with the scripts or from the GitHub Release (see README)
 data/raw/*
 data/clean/*
 !data/raw/.gitkeep
@@ -11,6 +11,9 @@ old_starter_amazon2023/
 
 # session data
 llm_results.sql
+
+# Hand-label files contain review text: share them with the team, don't commit them
+labels_*.csv
 
 .env
 
