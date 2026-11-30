@@ -1,0 +1,134 @@
+ANALYZE
+                                                                          QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=15143.53..15148.01 rows=17 width=49) (actual time=43.792..45.178 rows=17 loops=1)
+   Group Key: b.name
+   Buffers: shared hit=12521
+   ->  Gather Merge  (cost=15143.53..15147.50 rows=34 width=49) (actual time=43.780..45.152 rows=51 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=12521
+         ->  Sort  (cost=14143.51..14143.55 rows=17 width=49) (actual time=41.533..41.535 rows=17 loops=3)
+               Sort Key: b.name
+               Sort Method: quicksort  Memory: 26kB
+               Buffers: shared hit=12521
+               Worker 0:  Sort Method: quicksort  Memory: 26kB
+               Worker 1:  Sort Method: quicksort  Memory: 26kB
+               ->  Partial HashAggregate  (cost=14142.99..14143.16 rows=17 width=49) (actual time=41.505..41.508 rows=17 loops=3)
+                     Group Key: b.name
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=12505
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     Worker 1:  Batches: 1  Memory Usage: 24kB
+                     ->  Hash Join  (cost=1274.84..13203.40 rows=125279 width=11) (actual time=3.112..32.891 rows=100223 loops=3)
+                           Hash Cond: (p.brand_id = b.brand_id)
+                           Buffers: shared hit=12505
+                           ->  Hash Join  (cost=1273.46..12791.18 rows=125279 width=4) (actual time=3.068..25.091 rows=100223 loops=3)
+                                 Hash Cond: ((r.asin)::text = (p.asin)::text)
+                                 Buffers: shared hit=12474
+                                 ->  Parallel Seq Scan on review r  (cost=0.00..11188.79 rows=125279 width=13) (actual time=0.005..11.600 rows=100223 loops=3)
+                                       Filter: (NOT is_synthetic)
+                                       Buffers: shared hit=9936
+                                 ->  Hash  (cost=1034.87..1034.87 rows=19087 width=13) (actual time=3.035..3.035 rows=19087 loops=3)
+                                       Buckets: 32768  Batches: 1  Memory Usage: 1114kB
+                                       Buffers: shared hit=2532
+                                       ->  Seq Scan on product p  (cost=0.00..1034.87 rows=19087 width=13) (actual time=0.016..1.668 rows=19087 loops=3)
+                                             Buffers: shared hit=2532
+                           ->  Hash  (cost=1.17..1.17 rows=17 width=11) (actual time=0.028..0.028 rows=17 loops=3)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=3
+                                 ->  Seq Scan on brand b  (cost=0.00..1.17 rows=17 width=11) (actual time=0.023..0.024 rows=17 loops=3)
+                                       Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=124
+ Planning Time: 0.263 ms
+ Execution Time: 45.234 ms
+(42 rows)
+
+                                                                          QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=27178.53..27178.55 rows=11 width=14) (actual time=36.051..36.084 rows=809 loops=1)
+   Sort Key: r.reviewed_on
+   Sort Method: quicksort  Memory: 56kB
+   Buffers: shared hit=13026
+   InitPlan 1 (returns $1)
+     ->  Limit  (cost=14115.44..14115.44 rows=1 width=19) (actual time=26.213..26.227 rows=1 loops=1)
+           Buffers: shared hit=9936
+           ->  Sort  (cost=14115.44..14129.27 rows=5533 width=19) (actual time=26.212..26.226 rows=1 loops=1)
+                 Sort Key: (count(*)) DESC, review.asin
+                 Sort Method: top-N heapsort  Memory: 25kB
+                 Buffers: shared hit=9936
+                 ->  Finalize HashAggregate  (cost=14032.44..14087.77 rows=5533 width=19) (actual time=24.549..25.402 rows=16928 loops=1)
+                       Group Key: review.asin
+                       Batches: 1  Memory Usage: 2065kB
+                       Buffers: shared hit=9936
+                       ->  Gather  (cost=12815.18..13977.11 rows=11066 width=19) (actual time=20.710..21.889 rows=19793 loops=1)
+                             Workers Planned: 2
+                             Workers Launched: 2
+                             Buffers: shared hit=9936
+                             ->  Partial HashAggregate  (cost=11815.18..11870.51 rows=5533 width=19) (actual time=19.387..19.784 rows=6598 loops=3)
+                                   Group Key: review.asin
+                                   Batches: 1  Memory Usage: 913kB
+                                   Buffers: shared hit=9936
+                                   Worker 0:  Batches: 1  Memory Usage: 721kB
+                                   Worker 1:  Batches: 1  Memory Usage: 721kB
+                                   ->  Parallel Seq Scan on review  (cost=0.00..11188.79 rows=125279 width=11) (actual time=0.004..11.514 rows=100223 loops=3)
+                                         Filter: (NOT is_synthetic)
+                                         Buffers: shared hit=9936
+   ->  Index Scan using review_natural_key on review r  (cost=0.42..13062.89 rows=11 width=14) (actual time=26.243..35.982 rows=809 loops=1)
+         Index Cond: (((asin)::text = ($1)::text) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date))
+         Filter: (NOT is_synthetic)
+         Buffers: shared hit=13026
+ Planning:
+   Buffers: shared hit=19
+ Planning Time: 0.084 ms
+ Execution Time: 36.121 ms
+(36 rows)
+
+                                                                       QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=14078.59..14546.07 rows=1726 width=44) (actual time=22.935..24.223 rows=19 loops=1)
+   Group Key: ((date_trunc('quarter'::text, (r.reviewed_on)::timestamp with time zone))::date)
+   Buffers: shared hit=12549
+   ->  Gather Merge  (cost=14078.59..14481.35 rows=3452 width=44) (actual time=22.926..24.206 rows=57 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=12549
+         ->  Sort  (cost=13078.56..13082.88 rows=1726 width=44) (actual time=21.372..21.373 rows=19 loops=3)
+               Sort Key: ((date_trunc('quarter'::text, (r.reviewed_on)::timestamp with time zone))::date)
+               Sort Method: quicksort  Memory: 26kB
+               Buffers: shared hit=12549
+               Worker 0:  Sort Method: quicksort  Memory: 26kB
+               Worker 1:  Sort Method: quicksort  Memory: 26kB
+               ->  Partial HashAggregate  (cost=12955.56..12985.76 rows=1726 width=44) (actual time=21.356..21.363 rows=19 loops=3)
+                     Group Key: (date_trunc('quarter'::text, (r.reviewed_on)::timestamp with time zone))::date
+                     Batches: 1  Memory Usage: 73kB
+                     Buffers: shared hit=12533
+                     Worker 0:  Batches: 1  Memory Usage: 73kB
+                     Worker 1:  Batches: 1  Memory Usage: 73kB
+                     ->  Hash Join  (cost=1112.73..12900.29 rows=7369 width=6) (actual time=2.402..20.745 rows=7596 loops=3)
+                           Hash Cond: ((r.asin)::text = (p.asin)::text)
+                           Buffers: shared hit=12533
+                           ->  Parallel Seq Scan on review r  (cost=0.00..11188.79 rows=125279 width=17) (actual time=0.014..11.713 rows=100223 loops=3)
+                                 Filter: (NOT is_synthetic)
+                                 Buffers: shared hit=9936
+                           ->  Hash  (cost=1098.69..1098.69 rows=1123 width=11) (actual time=2.366..2.367 rows=782 loops=3)
+                                 Buckets: 2048  Batches: 1  Memory Usage: 49kB
+                                 Buffers: shared hit=2563
+                                 ->  Hash Join  (cost=1.22..1098.69 rows=1123 width=11) (actual time=0.051..2.310 rows=782 loops=3)
+                                       Hash Cond: (p.brand_id = b.brand_id)
+                                       Buffers: shared hit=2563
+                                       ->  Seq Scan on product p  (cost=0.00..1034.87 rows=19087 width=13) (actual time=0.020..0.974 rows=19087 loops=3)
+                                             Buffers: shared hit=2532
+                                       ->  Hash  (cost=1.21..1.21 rows=1 width=2) (actual time=0.022..0.022 rows=1 loops=3)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                             Buffers: shared hit=3
+                                             ->  Seq Scan on brand b  (cost=0.00..1.21 rows=1 width=2) (actual time=0.018..0.019 rows=1 loops=3)
+                                                   Filter: (name = 'Columbia'::text)
+                                                   Rows Removed by Filter: 16
+                                                   Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=10
+ Planning Time: 0.142 ms
+ Execution Time: 24.248 ms
+(44 rows)

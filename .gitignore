@@ -1,4 +1,4 @@
-# Data files are large: get them with the scripts or the shared drive (see README)
+# Data files are large, so we get them with the scripts or the shared drive
 data/raw/*
 data/clean/*
 !data/raw/.gitkeep
@@ -9,16 +9,16 @@ data/clean/*
 # Earlier starter built for the 2023 dataset (not used)
 old_starter_amazon2023/
 
-# Secrets (API keys go in .env)
+# session data
+llm_results.sql
+
 .env
 
-# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# OS / editors
 .DS_Store
 .vscode/
 .idea/

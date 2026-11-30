@@ -1,0 +1,110 @@
+Timing is on.
+Time: 25.620 ms
+Target product: B006SRTFGY
+VACUUM
+Time: 158.298 ms
+BASELINE
+                                                                            QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=13085.59..13178.46 rows=796 width=14) (actual time=13.238..14.435 rows=809 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=9950
+   ->  Sort  (cost=12085.57..12086.56 rows=398 width=14) (actual time=11.689..11.695 rows=270 loops=3)
+         Sort Key: reviewed_on
+         Sort Method: quicksort  Memory: 37kB
+         Buffers: shared hit=9950
+         Worker 0:  Sort Method: quicksort  Memory: 34kB
+         Worker 1:  Sort Method: quicksort  Memory: 34kB
+         ->  Parallel Seq Scan on review  (cost=0.00..12068.38 rows=398 width=14) (actual time=1.637..11.644 rows=270 loops=3)
+               Filter: ((NOT is_synthetic) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date) AND ((asin)::text = 'B006SRTFGY'::text))
+               Rows Removed by Filter: 99953
+               Buffers: shared hit=9876
+ Planning:
+   Buffers: shared hit=33
+ Planning Time: 0.076 ms
+ Execution Time: 14.460 ms
+(18 rows)
+
+Time: 14.854 ms
+COMPOSITE INDEX - ASIN FIRST
+CREATE INDEX
+Time: 166.310 ms
+                                                             QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_exp_asin_date on review  (cost=0.42..2305.82 rows=955 width=14) (actual time=0.022..0.157 rows=809 loops=1)
+   Index Cond: (((asin)::text = 'B006SRTFGY'::text) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date))
+   Filter: (NOT is_synthetic)
+   Buffers: shared hit=138 read=5
+ Planning:
+   Buffers: shared hit=18 read=1
+ Planning Time: 0.135 ms
+ Execution Time: 0.180 ms
+(8 rows)
+
+Time: 0.488 ms
+ index_size
+------------
+ 8128 kB
+(1 row)
+
+Time: 0.111 ms
+DROP INDEX
+Time: 0.410 ms
+COMPOSITE INDEX - DATE FIRST
+CREATE INDEX
+Time: 189.133 ms
+                                                                   QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4525.25..4527.64 rows=955 width=14) (actual time=2.040..2.056 rows=809 loops=1)
+   Sort Key: reviewed_on
+   Sort Method: quicksort  Memory: 56kB
+   Buffers: shared hit=60 read=213
+   ->  Bitmap Heap Scan on review  (cost=1647.32..4477.98 rows=955 width=14) (actual time=1.875..1.987 rows=809 loops=1)
+         Recheck Cond: ((reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date) AND ((asin)::text = 'B006SRTFGY'::text))
+         Filter: (NOT is_synthetic)
+         Heap Blocks: exact=60
+         Buffers: shared hit=60 read=213
+         ->  Bitmap Index Scan on idx_exp_date_asin  (cost=0.00..1647.08 rows=955 width=0) (actual time=1.868..1.868 rows=809 loops=1)
+               Index Cond: ((reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date) AND ((asin)::text = 'B006SRTFGY'::text))
+               Buffers: shared read=213
+ Planning:
+   Buffers: shared hit=19 read=1
+ Planning Time: 0.140 ms
+ Execution Time: 2.079 ms
+(16 rows)
+
+Time: 2.387 ms
+ index_size
+------------
+ 8128 kB
+(1 row)
+
+Time: 0.092 ms
+DROP INDEX
+Time: 0.327 ms
+COVERING INDEX
+CREATE INDEX
+Time: 237.474 ms
+                                                             QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Only Scan using idx_exp_covering on review  (cost=0.42..45.91 rows=955 width=14) (actual time=0.040..0.115 rows=809 loops=1)
+   Index Cond: ((asin = 'B006SRTFGY'::text) AND (reviewed_on >= '2017-01-01'::date) AND (reviewed_on < '2018-01-01'::date))
+   Heap Fetches: 0
+   Buffers: shared hit=1 read=8
+ Planning:
+   Buffers: shared hit=25 read=1
+ Planning Time: 0.139 ms
+ Execution Time: 0.137 ms
+(8 rows)
+
+Time: 0.517 ms
+ index_size
+------------
+ 14 MB
+(1 row)
+
+Time: 0.087 ms
+DROP INDEX
+Time: 0.538 ms
+Timing is off.
