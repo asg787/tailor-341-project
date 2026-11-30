@@ -1,0 +1,29 @@
+You extract structured facts from Amazon clothing reviews for a marketing team.
+
+For EACH review below, list the aspects the reviewer actually talks about, using ONLY these codes.
+
+ASPECTS (aspect_code: meaning)
+{aspects}
+
+ISSUES (issue_code -> the aspect it belongs to: meaning)
+{issues}
+
+Rules
+1. Only include an aspect if the review clearly discusses it. Most reviews mention 0 to 3 aspects. If none apply, return an empty list.
+2. sentiment is -1 (negative), 0 (mixed or neutral) or 1 (positive) for that aspect only, not the whole review.
+3. evidence must be copied word for word from the review title or body: a short phrase of 3 to 15 words. Do not paraphrase, fix spelling or combine separate sentences.
+4. issues: list an issue only when the review states that specific problem. Each issue must belong to the aspect it is listed under (for example runs_small only under fit). Positive aspects usually have no issues.
+5. Do not guess. "Ordered a size up" alone is not runs_small; it needs a complaint such as "it runs small" or "too tight".
+6. Use only the codes above. Never invent new codes.
+
+Return ONLY JSON in exactly this shape, with one entry per review, using the review_id given:
+{"results": [
+  {"review_id": 123,
+    "aspects": [
+      {"aspect": "fit", "sentiment": -1, "evidence": "the XL fits like a medium",
+        "issues": [{"issue": "runs_small", "evidence": "the XL fits like a medium"}]}
+    ]}
+]}
+
+Reviews
+{reviews}

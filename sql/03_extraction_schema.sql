@@ -1,5 +1,4 @@
--- 03_extraction_schema.sql
--- Person 2 (LLM pipeline + data quality): provenance tables and the validation trigger.
+-- LLM pipeline + data quality: provenance tables and the validation trigger.
 -- Run after 01_schema.sql and 02_seed_lookups.sql:
 --   docker compose exec db psql -U tailor -d tailor -f sql/03_extraction_schema.sql
 --
@@ -20,7 +19,7 @@
 BEGIN;
 
 -- ---------------------------------------------------------------------------
--- 1. One row per LLM run or per human labeler
+-- 1. One row per LLM run / per human labeler
 -- ---------------------------------------------------------------------------
 CREATE TABLE extraction_run (
     run_id          integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -81,7 +80,7 @@ CREATE TABLE review_issue (
 );
 
 -- ---------------------------------------------------------------------------
--- 4. Rejected output, with the reason
+-- 4. Rejected output with reason
 -- ---------------------------------------------------------------------------
 CREATE TABLE quarantine (
     run_id     integer     NOT NULL,
@@ -98,8 +97,6 @@ CREATE TABLE quarantine (
 -- ---------------------------------------------------------------------------
 -- 5. Helpers
 -- ---------------------------------------------------------------------------
--- Normalize text before the evidence check: LLMs change case, quotes and spacing
--- when quoting, so compare lower-cased letters/digits with single spaces.
 CREATE FUNCTION normalize_text(t text) RETURNS text
 LANGUAGE sql IMMUTABLE AS $$
     SELECT btrim(regexp_replace(regexp_replace(lower(coalesce(t, '')),
@@ -123,7 +120,6 @@ BEGIN
     SELECT normalize_text(r.title || ' ' || r.body) INTO review_text
     FROM review r WHERE r.review_id = NEW.review_id;
 
-    -- Shape check: must be {"aspects": [ ... ]}
     IF jsonb_typeof(NEW.raw) <> 'object' OR jsonb_typeof(NEW.raw -> 'aspects') IS DISTINCT FROM 'array' THEN
         INSERT INTO quarantine VALUES (NEW.run_id, NEW.review_id, 'bad_json_shape',
                                        left(NEW.raw::text, 500));
@@ -187,7 +183,7 @@ BEGIN
     END LOOP;
 
     IF problems > 0 THEN
-        RETURN NULL;   -- the raw row stays in `extraction` (provenance); no facts written
+        RETURN NULL;   -- the raw row stays in `extraction`; no facts written
     END IF;
 
     -- Pass 2: write all facts for this review atomically.
