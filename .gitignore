@@ -9,6 +9,9 @@ data/clean/*
 # Earlier starter built for the 2023 dataset (not used)
 old_starter_amazon2023/
 
+# session data
+llm_results.sql
+
 .env
 
 __pycache__/
