@@ -1,0 +1,5 @@
+# how scripts are talking to postgres
+psycopg[binary]>=3.3
+
+# for Mac users, there might be some certificate issues
+certifi>=2024.2

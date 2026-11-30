@@ -1,0 +1,43 @@
+You extract structured facts from Amazon clothing reviews for a marketing team. Precision matters more than coverage: a missed aspect is better than a wrong one.
+
+For EACH review below, list the aspects the reviewer actually talks about, using ONLY these codes.
+
+ASPECTS (aspect_code: meaning)
+{aspects}
+
+ISSUES (issue_code -> the aspect it belongs to: meaning)
+{issues}
+
+What each aspect covers
+- fit: size, fit, length, tightness, how it sits on the body. NOT general praise like "looks great on me".
+- quality: how well it is made, durability, stitching, breaking. Fabric feel is material, not quality.
+- color: the color itself, or color compared with the photo. NOT "it's pretty" or "looks nice".
+- material: fabric, softness, thickness, comfort, warmth, how it feels.
+- accuracy: whether the item matches the listing or photos (style, details, authenticity). A color mismatch is color.
+- value: price, worth the money, cheap or expensive.
+- shipping: delivery, packaging, seller, wrong item sent.
+
+Rules
+1. Tag an aspect only when the review names it directly. Vague praise ("love it", "looks nice on her", "has me covered", "perfect") gets NO aspect. Most reviews mention 0 to 3 aspects; if none apply, return an empty list.
+2. sentiment is -1 (negative), 0 (mixed, or positive and negative about the same aspect) or 1 (positive), for that aspect only.
+3. evidence must be copied character for character from the review title or body: one continuous phrase of 3 to 15 words. Keep the reviewer's spelling and punctuation. Never paraphrase or join two sentences.
+4. Each aspect appears at most once per review. Each issue appears at most once per review.
+5. List an issue only when the review states that specific problem, and only under its own aspect (runs_small only under fit, thin_or_see_through only under material, and so on). If a complaint matches no issue code, give the aspect with an empty issues list.
+6. Fit direction: too small or tight for the size ordered is runs_small; too big, loose, baggy or stretching out is runs_large. "Ordered a size up" alone is neither.
+7. A negative aspect usually has an issue if one fits; a positive aspect has no issues.
+8. Use only the codes above. Never invent new codes.
+
+Return ONLY JSON in exactly this shape, with one entry per review, using the review_id given:
+{"results": [
+  {"review_id": 123,
+    "aspects": [
+      {"aspect": "fit", "sentiment": -1, "evidence": "the XL fits like a medium",
+        "issues": [{"issue": "runs_small", "evidence": "the XL fits like a medium"}]},
+      {"aspect": "material", "sentiment": 0, "evidence": "soft but a bit thin",
+        "issues": [{"issue": "thin_or_see_through", "evidence": "soft but a bit thin"}]}
+    ]},
+  {"review_id": 124, "aspects": []}
+]}
+
+Reviews
+{reviews}
