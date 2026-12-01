@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.express as px
 
 from db import run_query
+from review_intelligence import render_review_intelligence
 
 
 # Page configuration
@@ -202,6 +203,7 @@ with st.sidebar:
             "Rating Trends",
             "Size Analysis",
             "Color Analysis",
+            "Review Intelligence",
             "Database Performance"
         ],
         label_visibility="collapsed"
@@ -1168,6 +1170,22 @@ elif page == "Database Performance":
         "represent five-run medians; insertion and "
         "materialized view values are individual "
         "recorded measurements."
+    )
+
+
+
+# =====================================================
+# REVIEW INTELLIGENCE
+# =====================================================
+
+elif page == "Review Intelligence":
+
+    render_review_intelligence(
+        load_data=load_data,
+        page_header=page_header,
+        insight=insight,
+        show_chart=show_chart,
+        show_table=show_table
     )
 
 
