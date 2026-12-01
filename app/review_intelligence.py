@@ -44,6 +44,7 @@ def render_review_intelligence(
         JOIN extraction e
             ON er.run_id = e.run_id
         WHERE er.source = 'llm'
+            AND er.run_id = 7
             AND er.model <> 'fake'
             AND er.finished_at IS NOT NULL
         GROUP BY
