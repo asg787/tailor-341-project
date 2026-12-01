@@ -1,0 +1,94 @@
+// Tailor ER diagram, SHORT version for slides. Keys and the most important columns only.
+// Full version: report/er_diagram.dbml. Paste into https://dbdiagram.io, Left-Right auto-arrange, Export > PNG.
+
+Table brand_group {
+  group_id smallint [pk]
+  name text
+}
+
+Table brand {
+  brand_id smallint [pk]
+  group_id smallint [ref: > brand_group.group_id]
+  name text
+}
+
+Table category {
+  category_id integer [pk]
+  parent_id integer [ref: > category.category_id]
+  name text
+}
+
+Table product {
+  asin varchar(10) [pk]
+  brand_id smallint [ref: > brand.brand_id]
+  category_id integer [ref: > category.category_id]
+  price_usd numeric
+}
+
+Table review {
+  review_id bigint [pk]
+  asin varchar(10) [ref: > product.asin]
+  size_label text [ref: > size.size_label]
+  color_label text [ref: > color.color_label]
+  rating smallint
+  body text
+}
+
+Table size {
+  size_label text [pk]
+  standard_size text
+}
+
+Table color {
+  color_label text [pk]
+  color_family text
+}
+
+Table aspect {
+  aspect_code varchar(20) [pk]
+}
+
+Table issue {
+  issue_code varchar(40) [pk]
+  aspect_code varchar(20) [ref: > aspect.aspect_code]
+}
+
+Table extraction_run {
+  run_id integer [pk]
+  source varchar(5) [note: 'llm or human']
+  model text
+  prompt_version text
+}
+
+Table extraction {
+  run_id integer [pk, ref: > extraction_run.run_id]
+  review_id bigint [pk, ref: > review.review_id]
+  raw jsonb
+}
+
+Table review_aspect {
+  run_id integer [pk]
+  review_id bigint [pk]
+  aspect_code varchar(20) [pk, ref: > aspect.aspect_code]
+  sentiment smallint
+  evidence text
+}
+
+Table review_issue {
+  run_id integer [pk]
+  review_id bigint [pk]
+  issue_code varchar(40) [pk]
+  aspect_code varchar(20)
+  evidence text
+}
+
+Table quarantine {
+  run_id integer [pk]
+  review_id bigint [pk]
+  reason varchar(40) [pk]
+}
+
+Ref: review_aspect.(run_id, review_id) > extraction.(run_id, review_id)
+Ref: review_issue.(run_id, review_id, aspect_code) > review_aspect.(run_id, review_id, aspect_code)
+Ref: review_issue.(issue_code, aspect_code) > issue.(issue_code, aspect_code)
+Ref: quarantine.(run_id, review_id) > extraction.(run_id, review_id)

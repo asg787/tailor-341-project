@@ -1,6 +1,5 @@
 // Tailor ER diagram source. Paste into https://dbdiagram.io, then Export > PNG for the report.
-// Core tables are built (sql/01_schema.sql). Person 2: add the extraction tables
-// (extraction_run, extraction, review_aspect, review_issue, quarantine) below when they exist.
+// Core tables: sql/01_schema.sql. Extraction and provenance tables: sql/03_extraction_schema.sql.
 
 Table brand_group {
   group_id smallint [pk]
@@ -81,49 +80,48 @@ Table issue {
 }
 
 // ---------------------------------------------------------------------------
-// PLANNED: extraction and provenance tables (Person 2 builds these in SQL).
-// If Person 2 changes the design, update this section and re-export the PNG.
+// Extraction and provenance tables (Person 2). BUILT: sql/03_extraction_schema.sql
+// Replaces the old "PLANNED" section. competitor_mention was not built.
 // ---------------------------------------------------------------------------
 
-Table extraction_run [note: 'PLANNED (Person 2). One row per LLM run or per human labeler.'] {
-  run_id integer [pk]
-  source varchar(5) [not null, note: 'llm or human']
-  model text [note: 'LLM model id; NULL for human runs']
-  prompt_version text [note: 'e.g. v1, v2; labeling-guide version for human runs']
+Table extraction_run [note: 'One row per LLM run or per human labeling run.'] {
+  run_id integer [pk, increment]
+  source varchar(5) [not null, note: 'llm or human; llm needs model, human needs labeler']
+  model text [note: 'e.g. groq/openai/gpt-oss-120b; NULL for human runs']
+  prompt_version text [not null, note: 'v1, v2; guide-v1 for human runs']
   instructions text [not null, note: 'full prompt or labeling guide']
   labeler text [note: 'human runs only']
-  started_at timestamptz [not null]
-  finished_at timestamptz
+  started_at timestamptz [not null, default: `now()`]
+  finished_at timestamptz [note: '>= started_at']
 }
 
-Table extraction [note: 'PLANNED (Person 2). Raw output for one review in one run.'] {
+Table extraction [note: 'Raw output for one review in one run. The validation trigger fires AFTER INSERT here.'] {
   run_id integer [not null, ref: > extraction_run.run_id]
   review_id bigint [not null, ref: > review.review_id]
-  raw jsonb [not null, note: 'the LLM response as returned']
-  incentivized boolean [note: 'OPTIONAL: review discloses a free or discounted product']
+  raw jsonb [not null, note: 'the response exactly as returned']
   input_tokens integer
   output_tokens integer
   latency_ms integer
-  created_at timestamptz [not null]
+  created_at timestamptz [not null, default: `now()`]
 
   indexes {
     (run_id, review_id) [pk]
   }
 }
 
-Table review_aspect [note: 'PLANNED (Person 2). Validated facts: one row per aspect a review discusses.'] {
+Table review_aspect [note: 'Validated facts: one row per aspect a review discusses.'] {
   run_id integer [not null]
   review_id bigint [not null]
   aspect_code varchar(20) [not null, ref: > aspect.aspect_code]
   sentiment smallint [not null, note: '-1, 0, +1']
-  evidence text [not null, note: 'quote that must appear in the review']
+  evidence text [not null, note: 'quote checked to appear in the review']
 
   indexes {
     (run_id, review_id, aspect_code) [pk]
   }
 }
 
-Table review_issue [note: 'PLANNED (Person 2). Specific issues; the composite FK forces each issue under its own aspect.'] {
+Table review_issue [note: 'Specific issues; the composite FK forces each issue under its own aspect.'] {
   run_id integer [not null]
   review_id bigint [not null]
   aspect_code varchar(20) [not null]
@@ -135,10 +133,10 @@ Table review_issue [note: 'PLANNED (Person 2). Specific issues; the composite FK
   }
 }
 
-Table quarantine [note: 'PLANNED (Person 2). Output rejected by validation, with the reason.'] {
+Table quarantine [note: 'Output rejected by the trigger, with the reason. Never becomes a fact.'] {
   run_id integer [not null]
   review_id bigint [not null]
-  reason varchar(40) [not null, note: 'e.g. unknown_issue, issue_aspect_mismatch, evidence_not_in_review']
+  reason varchar(40) [not null, note: 'bad_json_shape, unknown_aspect, duplicate_aspect, bad_sentiment, unknown_issue, issue_aspect_mismatch, evidence_missing, evidence_not_in_review, constraint_violation']
   detail text
 
   indexes {
@@ -146,20 +144,7 @@ Table quarantine [note: 'PLANNED (Person 2). Output rejected by validation, with
   }
 }
 
-Table competitor_mention [note: 'OPTIONAL, PLANNED (Person 2). Other brands a reviewer compares the product to.'] {
-  run_id integer [not null]
-  review_id bigint [not null]
-  brand_text text [not null, note: 'brand as written in the review']
-  brand_id smallint [ref: > brand.brand_id, note: 'set when it is one of our 17 brands']
-  preference varchar(10) [not null, note: 'ours, theirs, neutral']
-
-  indexes {
-    (run_id, review_id, brand_text) [pk]
-  }
-}
-
-Ref: review_aspect.(run_id, review_id) > extraction.(run_id, review_id)
-Ref: review_issue.(run_id, review_id, aspect_code) > review_aspect.(run_id, review_id, aspect_code)
+Ref: review_aspect.(run_id, review_id) > extraction.(run_id, review_id) [delete: cascade]
+Ref: review_issue.(run_id, review_id, aspect_code) > review_aspect.(run_id, review_id, aspect_code) [delete: cascade]
 Ref: review_issue.(issue_code, aspect_code) > issue.(issue_code, aspect_code)
-Ref: quarantine.(run_id, review_id) > extraction.(run_id, review_id)
-Ref: competitor_mention.(run_id, review_id) > extraction.(run_id, review_id)
+Ref: quarantine.(run_id, review_id) > extraction.(run_id, review_id) [delete: cascade]
