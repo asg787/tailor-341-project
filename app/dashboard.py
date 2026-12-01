@@ -56,7 +56,29 @@ LABELS = {
     "total_reviews": "Total Reviews",
     "standard_size": "Size",
     "color_family": "Color",
-    "quarter": "Quarter"
+    "quarter": "Quarter",
+    "analyzed_reviews": "Analyzed Reviews",
+    "reviews_with_issues": "Reviews With Issues",
+    "complaint_pct": "Complaint Rate (%)",
+    "review_id": "Review ID",
+    "rating": "Rating",
+    "aspect": "Aspect",
+    "aspect_code": "Aspect",
+    "issue": "Issue",
+    "issue_code": "Issue",
+    "evidence": "Review Evidence",
+    "sentiment": "Sentiment",
+    "mentions": "Mentions",
+    "positive": "Positive",
+    "neutral": "Neutral",
+    "negative": "Negative",
+    "reason": "Quarantine Reason",
+    "occurrences": "Occurrences",
+    "run_id": "Run ID",
+    "model": "Model",
+    "prompt_version": "Prompt Version",
+    "title": "Review Title",
+    "body": "Review Text"
 }
 
 
@@ -176,6 +198,41 @@ h1, h2, h3 {
     line-height: 1.8;
 }
 
+/* Sidebar navigation controls */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="collapsedControl"] button {
+    color: #28392E !important;
+}
+
+@media (max-width: 1100px) {
+    .block-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    [data-testid="stHorizontalBlock"]:has(
+        [data-testid="stPlotlyChart"]
+    ) {
+        flex-wrap: wrap !important;
+    }
+
+    [data-testid="stHorizontalBlock"]:has(
+        [data-testid="stPlotlyChart"]
+    ) > [data-testid="stColumn"] {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -208,18 +265,6 @@ with st.sidebar:
         ],
         label_visibility="collapsed"
     )
-
-    st.divider()
-
-    st.markdown("""
-        <div class="sidebar-footer">
-            <strong>THE DATASET</strong><br>
-            Amazon Clothing Reviews<br>
-            2014 — 2018<br><br>
-            PostgreSQL + Streamlit<br>
-            CSDS 341
-        </div>
-    """, unsafe_allow_html=True)
 
 
 # Helper functions
@@ -258,6 +303,11 @@ def insight(message):
 
 def style_chart(fig, height=400):
 
+    has_legend = (
+        fig.layout.showlegend is not False
+        and any(trace.showlegend for trace in fig.data)
+    )
+
     fig.update_layout(
         paper_bgcolor=BACKGROUND,
         plot_bgcolor=BACKGROUND,
@@ -266,24 +316,28 @@ def style_chart(fig, height=400):
             size=12,
             color=FOREST
         ),
-        title_font=dict(
-            size=17,
-            color=FOREST
+        title=dict(
+            font=dict(size=17, color=FOREST),
+            x=0,
+            xanchor="left",
+            y=0.98,
+            yanchor="top"
         ),
-        height=height,
+        height=height + (65 if has_legend else 0),
         margin=dict(
             l=20,
-            r=20,
-            t=95,
-            b=35
+            r=40,
+            t=60,
+            b=110 if has_legend else 50
         ),
         legend=dict(
             title_text="",
             orientation="h",
-            yanchor="bottom",
-            y=1.02,
+            yanchor="top",
+            y=-0.18,
             xanchor="left",
-            x=0
+            x=0,
+            font=dict(size=11)
         ),
         hoverlabel=dict(
             bgcolor="#FFFFFF",
@@ -295,12 +349,14 @@ def style_chart(fig, height=400):
     fig.update_xaxes(
         showgrid=False,
         zeroline=False,
-        linecolor="#DDDED5"
+        linecolor="#DDDED5",
+        automargin=True
     )
 
     fig.update_yaxes(
         gridcolor="#E3E5DD",
-        zeroline=False
+        zeroline=False,
+        automargin=True
     )
 
     return fig
@@ -319,27 +375,76 @@ def show_chart(fig, height=400):
 
 def show_table(data):
 
-    display = data.rename(columns=LABELS)
+    display = data.rename(columns=LABELS).copy()
 
     column_config = {}
 
-    if "Average Rating" in display.columns:
-        column_config["Average Rating"] = (
+    # Format ratings
+    for column in ["Average Rating"]:
+        if column in display.columns:
+            column_config[column] = (
+                st.column_config.NumberColumn(
+                    format="%.2f"
+                )
+            )
+
+    # Format percentages
+    for column in [
+        "Negative Reviews (%)",
+        "Complaint Rate (%)",
+        "Validation Pass Rate (%)",
+        "Negative Sentiment (%)"
+    ]:
+        if column in display.columns:
+            column_config[column] = (
+                st.column_config.NumberColumn(
+                    format="%.2f%%"
+                )
+            )
+
+    # Format counts
+    for column in [
+        "Total Reviews",
+        "Negative Reviews",
+        "Analyzed Reviews",
+        "Reviews With Issues",
+        "Mentions",
+        "Occurrences",
+        "Positive",
+        "Neutral",
+        "Negative"
+    ]:
+        if column in display.columns:
+            column_config[column] = (
+                st.column_config.NumberColumn(
+                    format="localized"
+                )
+            )
+
+    # Format quarterly dates
+    if "Quarter" in display.columns:
+        dates = pd.to_datetime(display["Quarter"])
+        display["Quarter"] = dates.dt.to_period("Q").astype(str)
+
+    # Format review IDs
+    if "Review ID" in display.columns:
+        column_config["Review ID"] = (
             st.column_config.NumberColumn(
-                format="%.2f"
+                format="%d"
             )
         )
 
-    if "Negative Reviews (%)" in display.columns:
-        column_config["Negative Reviews (%)"] = (
-            st.column_config.NumberColumn(
-                format="%.2f%%"
+    # Give review evidence more space
+    if "Review Evidence" in display.columns:
+        column_config["Review Evidence"] = (
+            st.column_config.TextColumn(
+                width="large"
             )
         )
 
     st.dataframe(
         display,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
         column_config=column_config
     )
@@ -459,7 +564,19 @@ if page == "Overview":
                 text_auto=".2f"
             )
 
-            fig.update_xaxes(range=[0, 5.5])
+            fig.update_yaxes(
+                categoryorder="array",
+                categoryarray=filtered.sort_values(
+                    "avg_rating"
+                )["brand"].tolist(),
+                title_text=""
+            )
+
+            fig.update_xaxes(
+                range=[0, 5.6],
+                dtick=1,
+                title_text="Average rating out of 5"
+            )
             fig.update_traces(textposition="outside")
 
             show_chart(fig, 560)
@@ -480,13 +597,25 @@ if page == "Overview":
                 text_auto=".1f"
             )
 
-            fig.update_traces(textposition="outside")
+            fig.update_traces(
+                textposition="outside",
+                texttemplate="%{x:.2f}%",
+                cliponaxis=False
+            )
+
+            fig.update_yaxes(
+                categoryorder="array",
+                categoryarray=filtered.sort_values(
+                    "negative_review_pct"
+                )["brand"].tolist(),
+                title_text=""
+            )
             fig.update_xaxes(
                 ticksuffix="%",
                 range=[
                     0,
                     filtered["negative_review_pct"].max()
-                    * 1.2
+                    * 1.3
                 ]
             )
 
@@ -703,12 +832,26 @@ elif page == "Size Analysis":
             f"{worst['total_reviews']:,} reviews."
         )
 
+        preferred_sizes = [
+            "XXS", "XS", "S", "M", "L",
+            "XL", "XXL", "3XL", "4XL",
+            "5XL", "One Size"
+        ]
+
+        available_sizes = filtered["standard_size"].unique().tolist()
+
+        ordered_sizes = [
+            size for size in preferred_sizes
+            if size in available_sizes
+        ]
+
+        ordered_sizes += [
+            size for size in available_sizes
+            if size not in ordered_sizes
+        ]
+
         size_order = {
-            "standard_size": [
-                "XXS", "XS", "S", "M", "L",
-                "XL", "XXL", "3XL", "4XL",
-                "5XL", "One Size"
-            ]
+            "standard_size": ordered_sizes
         }
 
         col1, col2 = st.columns(2)
@@ -887,6 +1030,13 @@ elif page == "Color Analysis":
 
         fig.update_layout(showlegend=False)
 
+        fig.update_yaxes(
+            categoryorder="array",
+            categoryarray=filtered.sort_values(
+                "negative_review_pct"
+            )["color_family"].tolist()
+        )
+
         fig.update_xaxes(
             ticksuffix="%",
             range=[
@@ -1014,7 +1164,7 @@ elif page == "Database Performance":
     st.dataframe(
         performance,
         hide_index=True,
-        use_container_width=True
+        width="stretch"
     )
 
     st.markdown(
@@ -1081,7 +1231,7 @@ elif page == "Database Performance":
     st.dataframe(
         inserts.round(2),
         hide_index=True,
-        use_container_width=True
+        width="stretch"
     )
 
     st.write(
@@ -1187,12 +1337,3 @@ elif page == "Review Intelligence":
         show_chart=show_chart,
         show_table=show_table
     )
-
-
-# Footer
-st.divider()
-
-st.caption(
-    "TAILOR  /  Your reviews, measured.  "
-    "·  CSDS 341 Database Systems"
-)
