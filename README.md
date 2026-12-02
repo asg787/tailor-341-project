@@ -285,4 +285,4 @@ Branches, pull requests, the pre-commit safety hook, secrets and data versioning
 
 - Ana Gomez: dataset, data cleaning, data pipeline, core schema, ER diagram
 - Ninjin Bilgee: LLM extraction pipeline, prompts, validation trigger and quarantine, provenance, hand labels and accuracy evaluation
-- Ana Izma: workload queries, physical design experiments, dashboard
+- Ana Izma: SQL workload design, query optimization, indexing and materialized views, performance benchmarking, interactive Streamlit dashboard, LLM results integration
